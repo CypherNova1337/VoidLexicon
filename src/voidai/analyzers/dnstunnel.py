@@ -16,7 +16,7 @@ The traffic is unmistakable once you measure the right things:
 Entropy is weighted highest because it is the one signal benign
 high-cardinality DNS does not produce. Content delivery networks generate
 thousands of subdomains, but structured ones. The genuinely hard false
-positive is reputation lookups — antivirus and spam-blocklist queries encode
+positive is reputation lookups - antivirus and spam-blocklist queries encode
 hashes and reversed addresses into subdomains and look tunnel-shaped by every
 measure except entropy, which stays low because they are hex or decimal rather
 than base32.
@@ -92,7 +92,7 @@ def registered_domain_expr(column: str = "query") -> pl.Expr:
     Worth knowing what it is *not* worth: replacing `map_elements` with this
     moved a 1.1M-record run from 32k to 34k records/second, which is noise.
     The interpreter call per row was the obvious suspect and was not the
-    bottleneck — that turned out to be scalar `np.clip` and an uncached
+    bottleneck - that turned out to be scalar `np.clip` and an uncached
     character model, both in `tlsdga.py`, together worth 32k to 60k. The
     expression stays because it is the right shape for a streaming pass, not
     because it bought the speed.
@@ -133,7 +133,7 @@ class DnsTunnelConfig:
 
     min_queries: int = 50
     min_distinct_subdomains: int = 30
-    #: Subdomains shorter than this give an unstable entropy estimate — a
+    #: Subdomains shorter than this give an unstable entropy estimate - a
     #: five-character label cannot exceed 2.3 bits however random it is.
     min_subdomain_length: int = 8
 

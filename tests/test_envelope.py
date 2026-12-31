@@ -1,7 +1,7 @@
 """Tests for the Pi resource-envelope harness.
 
-The harness makes a claim about the world — "this workload survives a 4GB
-board" — so the way it fails matters as much as the way it works. A ceiling
+The harness makes a claim about the world - "this workload survives a 4GB
+board" - so the way it fails matters as much as the way it works. A ceiling
 that silently did not apply would turn every result it prints into a
 fabrication, which is the one outcome this project cannot tolerate anywhere.
 
@@ -94,7 +94,7 @@ class TestTheCeilingIsReal:
         assert not result.oom_killed
 
     def test_an_allocation_over_the_ceiling_is_killed(self) -> None:
-        """Touched, not merely requested — an untouched page costs nothing."""
+        """Touched, not merely requested - an untouched page costs nothing."""
         result = run_once(
             "pi5-4gb",
             [

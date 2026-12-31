@@ -2,7 +2,7 @@
 
 Every other analyzer in this package measures something. This one does not.
 It asks whether an address, a name or a hash the estate touched appears in a
-list the operator put on disk, and a list membership is *binary* — the value
+list the operator put on disk, and a list membership is *binary* - the value
 is in the file or it is not.
 
 That difference decides the whole design, and getting it wrong is the obvious
@@ -52,8 +52,8 @@ and last week's citations would resolve to nothing.
 ## Provenance that is missing is not provenance that is zero
 
 `docs/engineering-rules.md` rule 6, applied to a component that is not a statistic. A
-feed that declares no confidence has not declared low confidence — it has
-declared nothing — and the honest reading is that the claim cannot be a strong
+feed that declares no confidence has not declared low confidence - it has
+declared nothing - and the honest reading is that the claim cannot be a strong
 one. So an unprovenanced feed scores at `unprovenanced_confidence`, and an
 indicator whose age is *unknown* has its confidence **capped** at
 `max_confidence_without_age` rather than multiplied by an invented decay. A
@@ -68,12 +68,12 @@ measurements.
 ## `shares_infrastructure_with`
 
 The graph half. Two names resolving to one address, or two flagged addresses
-inside one netblock, are linked — and the link is emitted **only when one end
+inside one netblock, are linked - and the link is emitted **only when one end
 is already an intel match**. Ungated, this predicate is an O(n²) description
 of shared hosting: every pair of domains behind one CDN address becomes a
 finding, and the analyst learns that Akamai exists. Anchored to an indicator
-it answers the question actually worth asking — *what else in this capture
-sits on the infrastructure we already know is bad* — and stays bounded by the
+it answers the question actually worth asking - *what else in this capture
+sits on the infrastructure we already know is bad* - and stays bounded by the
 number of matches rather than by the size of the capture.
 
 It is INFO severity and already carries a seat in
@@ -83,7 +83,7 @@ second thing the host did.
 ## What is not matched
 
 URL and file-hash indicators are parsed, indexed and counted, and nothing in
-this repository can match them yet — there is no HTTP log parser and no
+this repository can match them yet - there is no HTTP log parser and no
 process telemetry until the host and inventory work landed. They are loaded anyway,
 because the alternative is a parser that misreads them as domains, and
 `voidai doctor` reports them as inert so an operator is told rather than left
@@ -92,8 +92,8 @@ to assume.
 ## Validation
 
 Synthetic, and labelled as such wherever a number from it appears. The
-correctness question here is integration — does a documented file format
-reach a grammatical finding with its provenance intact — and a fixture with a
+correctness question here is integration - does a documented file format
+reach a grammatical finding with its provenance intact - and a fixture with a
 handful of indicators answers it. There is no detection rate to measure: the
 detection was performed by whoever wrote the feed.
 
@@ -126,7 +126,7 @@ _ENTITY_TYPE = {
     IndicatorKind.FILE_HASH: EntityType.FILE_HASH,
 }
 
-#: What `_fold` resolves a value into — an `Indicator` for addresses, a
+#: What `_fold` resolves a value into - an `Indicator` for addresses, a
 #: `DomainMatch` for names. The fold does not care which; it only needs to know
 #: that `None` means "no indicator caught this", so the value can be dropped
 #: before a Python object is built for it.
@@ -147,8 +147,8 @@ class IntelConfig:
     max_confidence_without_age: float = 0.35
 
     #: Days over which a dated indicator loses half its confidence. Six months
-    #: is set from the shape of the problem — the observed half-life of a
-    #: rented C2 address is far shorter, and of a malware hash far longer —
+    #: is set from the shape of the problem - the observed half-life of a
+    #: rented C2 address is far shorter, and of a malware hash far longer - 
     #: and is marked as unmeasured in `docs/benchmarks.md`.
     half_life_days: float = 180.0
     #: Age beyond which an indicator is not reported at all, whatever it
@@ -164,7 +164,7 @@ class IntelConfig:
 
     #: Cap on `matches_threat_intel` findings, over all indicators.
     #: `max_infrastructure_findings` caps the link predicate separately, so
-    #: the two bands cannot crowd each other out — the analyzer's own ceiling
+    #: the two bands cannot crowd each other out - the analyzer's own ceiling
     #: is the sum.
     max_findings: int = 200
     #: Observations reported for one indicator. A `/16` in a feed can contain
@@ -234,7 +234,7 @@ def score_match(
 ) -> IntelScore | None:
     """Score one indicator match from the feed's provenance alone.
 
-    `observed_at` is an epoch timestamp from the capture, not the clock — the
+    `observed_at` is an epoch timestamp from the capture, not the clock - the
     age that matters is the indicator's age when the traffic happened, and a
     wall-clock reading would make every evidence ID change daily.
 
@@ -275,9 +275,9 @@ def score_match(
 def _age_in_days(added: date | None, observed_at: float | None) -> float | None:
     """Days from the indicator being recorded to the traffic being observed.
 
-    `None` when either end is unknown. Negative ages — an indicator added
+    `None` when either end is unknown. Negative ages - an indicator added
     after the capture, which happens whenever a feed is refreshed between the
-    capture and the analysis — are clamped to zero rather than rewarded: an
+    capture and the analysis - are clamped to zero rather than rewarded: an
     indicator cannot be fresher than new.
     """
     if added is None or observed_at is None:
@@ -317,7 +317,7 @@ class ThreatIntelAnalyzer(BaseAnalyzer):
         """Two passes, neither materialising the capture.
 
         Pass one reduces each telemetry source to one row per distinct value
-        with scalars only — event count, distinct peers, first and last
+        with scalars only - event count, distinct peers, first and last
         timestamp. The join then runs in Python over those distinct values,
         which number in the hundreds of thousands at worst where the flows
         number in the tens of millions.
@@ -351,8 +351,8 @@ class ThreatIntelAnalyzer(BaseAnalyzer):
         """Per-source summaries of every distinct address in the capture.
 
         Sources are read in both directions. An operator's indicator list is
-        not only external infrastructure — a list of known-compromised
-        internal assets is the same file — so matching destinations alone
+        not only external infrastructure - a list of known-compromised
+        internal assets is the same file - so matching destinations alone
         would silently ignore half of what an operator writes down.
         """
         frames: list[pl.DataFrame] = []
@@ -442,9 +442,9 @@ class ThreatIntelAnalyzer(BaseAnalyzer):
         work filtered here.
 
         That is the part this code controls. The dominant cost of the pass is
-        the streaming `group_by` above it — 254 MB on a three-million-flow
+        the streaming `group_by` above it - 254 MB on a three-million-flow
         frame at this cardinality, the same figure `egress.py` pays for the
-        same operation — and no arrangement of this loop changes it. Rule 2
+        same operation - and no arrangement of this loop changes it. Rule 2
         holds only while each analyzer individually behaves, so the part that
         *is* controllable is kept bounded by the match count rather than by
         the size of the capture.
@@ -621,7 +621,7 @@ class ThreatIntelAnalyzer(BaseAnalyzer):
         """Locators for one value, or an aggregate pointer if none survived.
 
         A Finding with no Artifact is rejected at construction, and a source
-        without `source_file` columns is a real deployment rather than a bug —
+        without `source_file` columns is a real deployment rather than a bug - 
         so the fallback names the aggregation instead of dropping the finding.
         """
         found = collected.get(value)
@@ -719,7 +719,7 @@ class ThreatIntelAnalyzer(BaseAnalyzer):
                 "provenanced": score.provenanced,
                 "indicator_added": indicator.added.isoformat() if indicator.added else None,
                 # Days between the indicator being recorded and this traffic.
-                # Null means the feed dated nothing — which is why the
+                # Null means the feed dated nothing - which is why the
                 # confidence above is capped rather than decayed.
                 "age_days": score.age_days,
                 "age_decay": round(score.decay, 4) if score.decay is not None else None,
@@ -775,7 +775,7 @@ class ThreatIntelAnalyzer(BaseAnalyzer):
 
         *Cross-indicator.* Two values matched by the **same** indicator are
         never linked to each other. Five addresses inside one `/24` entry do
-        share infrastructure — that is what the operator wrote down — and
+        share infrastructure - that is what the operator wrote down - and
         reporting it back as a discovery is noise with a citation. The link
         worth having is the one that crosses: an unflagged name on a flagged
         address, or two addresses flagged by different entries that turn out
@@ -817,7 +817,7 @@ class ThreatIntelAnalyzer(BaseAnalyzer):
     ) -> None:
         """Edges through one address that several names resolve to.
 
-        A flagged *address* anchors the link itself — the claim is that these
+        A flagged *address* anchors the link itself - the claim is that these
         names sit on known-bad infrastructure, and the address is the
         infrastructure, so it is the subject rather than an arbitrary one of
         the names. Otherwise a flagged *name* anchors, and one anchor is taken

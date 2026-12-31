@@ -128,7 +128,7 @@ class TestDuplicates:
 
     def test_indistinguishable_statements_resolve_by_file_and_line(self, tmp_path: Path) -> None:
         """Rule 12. Without this the winner depends on iteration order, and a
-        finding's subject — and its content-addressed ID — moves between runs."""
+        finding's subject - and its content-addressed ID - moves between runs."""
         write(tmp_path, "10.0.1.14  FIRST  stated=2025-06-01\n", name="a.inv")
         write(tmp_path, "10.0.1.14  SECOND stated=2025-06-01\n", name="z.inv")
         assert load_inventory(tmp_path).by_address["10.0.1.14"].hostname == "FIRST"
@@ -194,7 +194,7 @@ class TestStaleness:
         assert mapping.applies(CaptureWindow())
 
     def test_age_is_measured_against_the_capture_not_the_clock(self, tmp_path: Path) -> None:
-        """Two windows, one mapping, two verdicts — which is the point. An age
+        """Two windows, one mapping, two verdicts - which is the point. An age
         taken from `datetime.now()` would also give one run a different
         evidence ID every day."""
         mapping = self.mapping(tmp_path, "  stated=2023-01-01")
@@ -334,7 +334,7 @@ class TestProvenanceInTheEvidence:
 
 class TestNoInventoryIsAByteIdenticalNoOp:
     """The property the CTU-13 captures depend on. They ship no `.inv`, so
-    every figure in `docs/benchmarks.md` must be reproduced unchanged — not
+    every figure in `docs/benchmarks.md` must be reproduced unchanged - not
     approximately, but with the same content-addressed IDs."""
 
     def test_findings_are_identical_with_an_empty_inventory(self, corpus) -> None:  # type: ignore[no-untyped-def]

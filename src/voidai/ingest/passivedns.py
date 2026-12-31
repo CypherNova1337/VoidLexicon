@@ -16,7 +16,7 @@ Real benign DNS is the more valuable half of that validation. Any detector
 finds a synthetic tunnel; the question that decides whether one is usable is
 whether it stays quiet across thousands of real queries to content delivery
 networks, telemetry endpoints, certificate status responders and update
-services — the traffic no generator reproduces faithfully.
+services - the traffic no generator reproduces faithfully.
 
 Two format details worth knowing:
 
@@ -25,7 +25,7 @@ Two format details worth knowing:
 timeline; the default of zero is harmless, since every measurement this feeds
 depends on differences between timestamps rather than their absolute value.
 
-**One question can produce several records** — a CNAME chain emits one line
+**One question can produce several records** - a CNAME chain emits one line
 per hop, all sharing a timestamp. They are kept, because the analyzer measures
 distinct query *names*, and each hop is a name the host genuinely resolved.
 """
@@ -63,7 +63,7 @@ def read_passivedns(
 
     The pipe delimiter is two characters, which no CSV reader accepts, so the
     file is split in Python and handed to Polars as a frame. These logs are
-    small — hundreds of kilobytes — so the row loop this project avoids
+    small - hundreds of kilobytes - so the row loop this project avoids
     elsewhere is not worth eliminating here.
     """
     path = Path(path)

@@ -6,14 +6,14 @@ prints the number next to every result.
 
 Three acquisition strategies, tried in order of fidelity:
 
-1. `RaplSource`   — Intel/AMD RAPL energy counters via powercap sysfs.
+1. `RaplSource` - Intel/AMD RAPL energy counters via powercap sysfs.
                     A true integrated energy counter. Best available on x86.
-2. `HwmonSource`  — an INA current shunt exposing `power1_input` in
+2. `HwmonSource` - an INA current shunt exposing `power1_input` in
                     microwatts, sampled and integrated. Covers Jetson INA3221
                     rails and the INA219/INA260 breakouts commonly wired to a
                     Pi. Other hwmon power sensors measure one component, not
                     the machine, and are not used.
-3. `EstimatedSource` — CPU-time against a per-platform power profile.
+3. `EstimatedSource` - CPU-time against a per-platform power profile.
 
 Readings are always tagged with which strategy produced them. An estimate is
 never presented as a measurement. If a judge asks "is that number real?", the
@@ -96,7 +96,7 @@ _PROFILES: dict[str, PlatformProfile] = {
         "Generic x86-64",
         idle_watts=15.0,
         active_watts_per_core=12.0,
-        note="fallback only — install RAPL access for a real figure",
+        note="fallback only - install RAPL access for a real figure",
     ),
     "unknown": PlatformProfile(
         "Unknown platform",
@@ -286,7 +286,7 @@ class EstimatedSource:
 
     def __init__(self, profile: PlatformProfile) -> None:
         self.profile = profile
-        self.method = f"CPU-time model — {profile.citation}"
+        self.method = f"CPU-time model - {profile.citation}"
         self._wall_start = 0.0
         self._cpu_start = 0.0
 

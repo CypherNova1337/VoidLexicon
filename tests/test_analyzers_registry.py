@@ -2,7 +2,7 @@
 
 `voidai doctor` reports which analyzers exist and `voidai run` executes them.
 If those two lists could drift apart, the diagnostic command would be lying
-about the system it is diagnosing — which is the one thing a diagnostic
+about the system it is diagnosing - which is the one thing a diagnostic
 command must never do.
 """
 
@@ -63,7 +63,7 @@ def test_every_command_detects_through_the_same_path() -> None:
 
     `run` and `hunt` analyse the same directory and must reach the same
     findings. Two copies of the ingest-and-analyse sequence would eventually
-    disagree — and the disagreement would show up as a hunt query for an
+    disagree - and the disagreement would show up as a hunt query for an
     incident `run` never reported.
     """
     from voidai import cli

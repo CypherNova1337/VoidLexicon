@@ -66,8 +66,8 @@ class RunReceipt:
     claims_struck: int = 0
 
     #: What the asset inventory reached, when one was loaded. A mapping count
-    #: alone answers the wrong question — an inventory covering 3% of an
-    #: estate is a rounding error dressed as an improvement — so the receipt
+    #: alone answers the wrong question - an inventory covering 3% of an
+    #: estate is a rounding error dressed as an improvement - so the receipt
     #: carries the fraction of observed addresses it actually resolved.
     inventory: Coverage | None = None
 

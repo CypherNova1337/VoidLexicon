@@ -2,7 +2,7 @@
 
 A host that touches hundreds of destinations on one port, and touches each of
 them once, is not browsing. It is enumerating. That covers port scanning, mass
-mailing, SSH brute-force sweeps, and self-propagating worms — different intents
+mailing, SSH brute-force sweeps, and self-propagating worms - different intents
 with one shape.
 
 Two measurements, and the second is what makes it work:
@@ -11,7 +11,7 @@ Two measurements, and the second is what makes it work:
     revisiting flows per destination
 
 Breadth alone flags every busy workstation. On CTU-13 scenario 6 a normal user
-reaches 1,486 web servers on port 80 — more destinations than the spam bot's
+reaches 1,486 web servers on port 80 - more destinations than the spam bot's
 1,573 on port 25. What separates them is that the user goes *back*: 51.8 flows
 per destination against the bot's 3.3. People return to the same handful of
 sites all day; an enumerator has no reason to revisit anything.
@@ -20,7 +20,7 @@ Why this analyzer exists at all: beaconing cannot rank command-and-control
 above legitimate periodic traffic, because on a real network there is a great
 deal of legitimate periodic traffic and it looks the same. What distinguishes a
 compromised host is that it does *several* suspicious things at once. This is
-the second opinion — cheap, independent, and measuring something entirely
+the second opinion - cheap, independent, and measuring something entirely
 unlike a beacon. See `voidai.correlate` for where the two are combined.
 
 No language model is involved at any point.

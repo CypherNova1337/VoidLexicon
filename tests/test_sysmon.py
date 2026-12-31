@@ -1,7 +1,7 @@
 """Sysmon JSON-lines ingest.
 
-Two halves. The first reads the committed real corpus — 447 process creations
-from the OTRF APT29 emulation — because a parser validated only against
+Two halves. The first reads the committed real corpus - 447 process creations
+from the OTRF APT29 emulation - because a parser validated only against
 telemetry this repository generated has been validated against its author's
 beliefs about the format. The second covers the shapes real collectors emit
 that the corpus happens not to contain.
@@ -73,7 +73,7 @@ class TestRealCorpus:
 
         A process whose parent started before the capture window is exactly
         what a freshly compromised host produces, and a parser that dropped
-        the row — or a join that dropped it later — would delete the first
+        the row - or a join that dropped it later - would delete the first
         execution of an intrusion.
         """
         frame = read_sysmon(REAL)
@@ -114,7 +114,7 @@ class TestFiltering:
 
         The line-level pre-filter is a substring test on the provider name, so
         a record naming Sysmon in its *text* still reaches the structured
-        check — and that check is what must reject it.
+        check - and that check is what must reject it.
         """
         impostor = _record(
             SourceName="Microsoft-Windows-PowerShell",
@@ -184,7 +184,7 @@ class TestTimestamps:
         """`@timestamp` is when the collector saw it, not when it happened.
 
         On the committed corpus the two differ by a median of 34 seconds and
-        a maximum of 84 — well past the one-second floor the correlator uses
+        a maximum of 84 - well past the one-second floor the correlator uses
         to order two behaviours from a single source. Taking the shipper's
         clock would not blur an ordering; it would invent one.
         """
@@ -207,8 +207,8 @@ class TestTimestamps:
         """A column no record populates infers as Null, not as empty strings.
 
         The string parser rejects that dtype outright rather than yielding
-        nulls, so a collector writing only `UtcTime` — which is every
-        collector this project's own generator imitates — took the whole read
+        nulls, so a collector writing only `UtcTime` - which is every
+        collector this project's own generator imitates - took the whole read
         down until the cast was added.
         """
         assert read_sysmon(_write(tmp_path, [_record()])).height == 1

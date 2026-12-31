@@ -102,7 +102,7 @@ class Predicate(str, Enum):
 class PredicateSpec:
     """The grammar rule for one predicate.
 
-    `object_types` of ``None`` marks a unary predicate — one that says
+    `object_types` of ``None`` marks a unary predicate - one that says
     something about a subject alone, with no target.
     """
 

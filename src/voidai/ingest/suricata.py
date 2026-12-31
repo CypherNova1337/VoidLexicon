@@ -9,7 +9,7 @@ detail nested under an `alert` key:
               "category":"A Network Trojan was detected","severity":1}}
 
 Only `event_type: alert` records are read. An EVE stream also carries flow,
-http, tls, dns and stats events — often the great majority of its volume —
+http, tls, dns and stats events - often the great majority of its volume - 
 and none of them belong in `ALERT_SCHEMA`.
 
 Parsing goes through Polars' NDJSON reader with the nested struct unpacked by

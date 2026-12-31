@@ -10,7 +10,7 @@ includes the categories that produce false positives in every published
 beaconing detector:
 
   * monitoring agents polling on a fixed schedule with variable payloads
-  * software update checks — periodic, low-volume, long-lived
+  * software update checks - periodic, low-volume, long-lived
   * chatty API clients whose arrivals are regular but bursty
 
 and the implants include a low-and-slow profile with 50% jitter that any
@@ -178,7 +178,7 @@ class CorpusGenerator:
         """Arrivals from a real implant: a hard floor with a right tail.
 
         Modelled on the CTU-13 Menti channel, whose observed intervals sit at
-        q1=33.0s, q2=33.3s, q3=42.4s — an extremely tight lower edge with a
+        q1=33.0s, q2=33.3s, q3=42.4s - an extremely tight lower edge with a
         long tail running out to five times the base period.
 
         The shape follows from how implants actually work. A beacon told to
@@ -262,7 +262,7 @@ class CorpusGenerator:
                 timestamps = self._browsing(duration, sessions=int(self.rng.integers(6, 25)))
                 if timestamps.size == 0:
                     continue
-                # Heavy-tailed request sizes — the opposite of a beacon.
+                # Heavy-tailed request sizes - the opposite of a beacon.
                 sizes = self.rng.lognormal(6.2, 1.4, size=timestamps.size)
                 rows += self._rows(timestamps, src, dst, 443, sizes, "ssl", start_epoch)
                 benign_pairs.add((src, dst, 443))
@@ -287,7 +287,7 @@ class CorpusGenerator:
             rows += self._rows(timestamps, src, dst, 443, sizes, "ssl", start_epoch)
             benign_pairs.add((src, dst, 443))
 
-        # Benign: NTP (regular, uniform — suppressed by port)
+        # Benign: NTP (regular, uniform - suppressed by port)
         for host_index in range(benign_hosts):
             src = f"10.0.1.{host_index + 10}"
             dst = "216.239.35.0"
@@ -387,7 +387,7 @@ class EgressCorpusGenerator:
     and quietly adding traffic to it would invalidate results the same
     document calls reproducible. `DnsCorpusGenerator` set the precedent.
 
-    Adversarial by design. The benign traffic here is not filler — it is the
+    Adversarial by design. The benign traffic here is not filler - it is the
     four categories that break volume detectors, and three of them are
     *indistinguishable from exfiltration* on volume and direction alone:
 
@@ -400,7 +400,7 @@ class EgressCorpusGenerator:
 
     A detector that clears the first three has separated *where the bytes went
     and to whom* from *how many there were*, which is the whole difficulty.
-    The fourth is here to be reported, not to be passed — see
+    The fourth is here to be reported, not to be passed - see
     `docs/benchmarks.md`.
     """
 
@@ -467,7 +467,7 @@ class EgressCorpusGenerator:
         the novelty signal measures: a scheduled job is already running when
         the sensor starts recording, and scattering its first arrival
         somewhere random inside the window would hand the detector a
-        different — and easier — problem on every seed.
+        different - and easier - problem on every seed.
         """
         first = duration * start
         return np.linspace(first, duration, num=count, endpoint=False)
@@ -529,7 +529,7 @@ class EgressCorpusGenerator:
             )
 
         # One host keeps its own backup target. Nothing else in the estate
-        # touches it, so estate-wide rarity scores it 1.0 — the one benign
+        # touches it, so estate-wide rarity scores it 1.0 - the one benign
         # shape rarity cannot defend against.
         lone = hosts[3]
         timestamps = self._regular(duration, 24, start=0.02)
@@ -671,7 +671,7 @@ class DnsCorpusGenerator:
             rows += self._rows(src, names, "A", start_epoch, 11.0)
             benign.add((src, "example.com"))
 
-        # Benign: a CDN — very high cardinality, structured names
+        # Benign: a CDN - very high cardinality, structured names
         for host_index in range(benign_hosts):
             src = f"10.0.1.{host_index + 10}"
             names = [
@@ -682,7 +682,7 @@ class DnsCorpusGenerator:
             rows += self._rows(src, names, "A", start_epoch, 7.0)
             benign.add((src, "akamaiedge.net"))
 
-        # Benign: reputation lookups — encoded, but hex, not base32
+        # Benign: reputation lookups - encoded, but hex, not base32
         # The hardest benign case: high cardinality, long names, structured
         # payload in the subdomain. Only entropy separates it from a tunnel.
         for host_index in range(benign_hosts):
@@ -691,7 +691,7 @@ class DnsCorpusGenerator:
             rows += self._rows(src, names, "A", start_epoch, 9.0)
             benign.add((src, "reputation-example.net"))
 
-        # Benign: DNSBL — reversed addresses, numeric, long
+        # Benign: DNSBL - reversed addresses, numeric, long
         for host_index in range(benign_hosts):
             src = f"10.0.1.{host_index + 10}"
             names = [
@@ -761,7 +761,7 @@ _BENIGN_LABELS = (
 )
 
 #: Consonant-heavy, abbreviation-shaped labels that are entirely legitimate.
-#: The decoy class the real fixture supplied — `crwdcntrl`, `msftncsi` — and
+#: The decoy class the real fixture supplied - `crwdcntrl`, `msftncsi` - and
 #: the one a structure signal alone will fall for.
 _ABBREVIATED_LABELS = (
     "cdnmtrcs", "trckngsvc", "wbmtrx", "sftwrdst", "ntwrkstat",
@@ -771,8 +771,8 @@ _ABBREVIATED_LABELS = (
 
 _PATIENT_ZERO = "10.0.1.14"
 
-#: The same machine, named. Host telemetry has no IP to key on — Sysmon event
-#: ID 1 records a computer name and nothing else — so without an inventory the
+#: The same machine, named. Host telemetry has no IP to key on - Sysmon event
+#: ID 1 records a computer name and nothing else - so without an inventory the
 #: demo's compromised host appears in the queue twice: once as `ip:10.0.1.14`
 #: for everything the network sensors saw, and once as `host:FINANCE-WS04` for
 #: what the endpoint agent saw. The capture ships the one mapping that joins
@@ -793,7 +793,7 @@ class DgaFamily:
     domains: frozenset[str]
     label: str
     #: Whether this family is expected to be found. `suppobox`-style
-    #: dictionary generators are planted deliberately and are a known miss —
+    #: dictionary generators are planted deliberately and are a known miss - 
     #: see `analyzers/ngrams.py`. Recording the expectation in the corpus
     #: keeps it a *measured* limitation rather than a surprise.
     detectable: bool = True
@@ -826,12 +826,12 @@ class DgaCorpusGenerator:
     Adversarial in three directions, each of which defeats one of the three
     components on its own:
 
-      * **a host with a broken search suffix** — a high NXDOMAIN rate over
+      * **a host with a broken search suffix** - a high NXDOMAIN rate over
         entirely ordinary names. Defeats `nxdomain_rate` alone.
-      * **consonant-heavy abbreviations** — `crwdcntrl`-shaped names that
+      * **consonant-heavy abbreviations** - `crwdcntrl`-shaped names that
         resolve perfectly well. Defeats `structure` alone, and is the class
         the real fixture actually contains.
-      * **a dictionary generator** — a real DGA family whose names are more
+      * **a dictionary generator** - a real DGA family whose names are more
         English than English. Defeats `bigram_improbability`, and is planted
         as an expected miss rather than quietly omitted.
 
@@ -1158,7 +1158,7 @@ class HostCorpusGenerator:
 
     The estate has to be an estate. Both host predicates are prevalence
     claims, and a generator that produced one machine would produce a corpus
-    on which the analyzer correctly refuses to speak — which is what the real
+    on which the analyzer correctly refuses to speak - which is what the real
     corpus in `tests/data` already demonstrates and does not need a second
     demonstration of. So forty workstations run the same twenty binaries, and
     the interesting rows are the ones that do not.
@@ -1168,7 +1168,7 @@ class HostCorpusGenerator:
 
       * **a toolchain only one machine runs.** A developer's `msbuild.exe` and
         `node.exe` are on exactly one host out of forty and score a perfect
-        rarity — but they live under `Program Files` and run hundreds of
+        rarity - but they live under `Program Files` and run hundreds of
         times, which is what `path_anomaly` and `execution_prevalence` are for.
       * **an administrator's tool on two machines.** Rare, run twice, and in
         `System32` where the operating system's own binaries live.
@@ -1182,7 +1182,7 @@ class HostCorpusGenerator:
 
     The implants are three shapes rather than three instances of one:
 
-      * a dropped binary in a user's temp directory — rare *and* anomalously
+      * a dropped binary in a user's temp directory - rare *and* anomalously
         parented, which is what the subsumption rule in `analyzers/host.py`
         exists to handle;
       * `winword.exe -> cmd.exe -> powershell.exe`, where every image is
@@ -1332,12 +1332,12 @@ class HostCorpusGenerator:
             )
         )
         decoys[("WS019.contoso.local", "7z2301-x64.exe")] = (
-            "legitimate installer, user Downloads, single execution — expected false positive"
+            "legitimate installer, user Downloads, single execution - expected false positive"
         )
 
         implants = [
             # Rare-process plants: a binary the estate has never run. The
-            # parent edge is novel too, and deliberately so — that is the
+            # parent edge is novel too, and deliberately so - that is the
             # overlap `_subsume` resolves, and a corpus with no instance of it
             # would not test the resolution.
             PlantedExecution(
@@ -1363,7 +1363,7 @@ class HostCorpusGenerator:
             ),
             # Lineage plants: every image is commonplace and runs on every
             # host in the estate. Invisible to the rarity half by
-            # construction, which is the point — if these were also rare the
+            # construction, which is the point - if these were also rare the
             # corpus would not show that the two predicates measure different
             # things.
             PlantedExecution(
@@ -1391,7 +1391,7 @@ class HostCorpusGenerator:
             rows.append(event)
             # The macro chain continues: the shell then launches PowerShell,
             # so the ancestry an analyst reads is the whole chain rather than
-            # one edge. Labelled too — it is a second execution, not a second
+            # one edge. Labelled too - it is a second execution, not a second
             # view of the first.
             if implant.image_name == "cmd.exe":
                 child = self._event(
@@ -1463,7 +1463,7 @@ def write_zeek_ssl_log(
         "cipher": lambda r: r["cipher"] or "-",
         "server_name": lambda r: r["server_name"] or "-",
         # Zeek's TSV boolean, which casts to null rather than False unless the
-        # parser maps it — the reason `read_ssl_log` maps it.
+        # parser maps it - the reason `read_ssl_log` maps it.
         "established": lambda r: "T" if r["established"] else "F",
         "ja3": lambda r: r["ja3"] or "-",
         "ja3s": lambda r: r["ja3s"] or "-",
@@ -1553,7 +1553,7 @@ def write_zeek_dns_log(queries: pl.DataFrame, path: str | Path) -> Path:
     """Write a DNS frame as a Zeek `dns.log`.
 
     Zeek names the columns `qtype_name` and `rcode_name`, which is why
-    `read_dns_log` accepts either spelling — and why this writes the Zeek
+    `read_dns_log` accepts either spelling - and why this writes the Zeek
     ones rather than the normalised ones. A generator that emitted the
     internal names would test the schema against itself.
     """
@@ -1616,10 +1616,10 @@ def build_demo_capture(directory: str | Path, seed: int = 1337) -> Path:
     """Write a complete multi-source capture: connections, DNS, TLS, alerts,
     process events and an asset inventory.
 
-    One host — `10.0.1.14` — beacons, sweeps a port, tunnels over DNS, runs a
+    One host - `10.0.1.14` - beacons, sweeps a port, tunnels over DNS, runs a
     domain generation algorithm, presents a TLS client fingerprint nothing
     else in the estate runs, and trips two severe signatures. On the endpoint
-    side the same machine — `FINANCE-WS04`, per the inventory — runs a binary
+    side the same machine - `FINANCE-WS04`, per the inventory - runs a binary
     no other host runs and launches shells from an unusual parent. Every one
     of those is hidden in benign activity of the same kind. Nothing about the
     host is flagged in the data; it is distinguishable only by measuring it,
@@ -1688,7 +1688,7 @@ def build_demo_capture(directory: str | Path, seed: int = 1337) -> Path:
     # Written as a second file rather than folded into the passivedns above
     # because passivedns records no response code, and the NXDOMAIN rate is
     # the signal that separates a generator from a host with unusual taste in
-    # domain names. `_detect` prefers dns.log where both exist — so this file
+    # domain names. `_detect` prefers dns.log where both exist - so this file
     # is the one that drives the demo, and it carries the tunnel as well as
     # the family. The passivedns file stays because it is a format VoidLexicon
     # supports and the CTU-13 captures ship it, and dropping it would remove
@@ -1722,13 +1722,13 @@ def build_demo_capture(directory: str | Path, seed: int = 1337) -> Path:
 
     # Host telemetry: the same machine, seen from the endpoint. Patient zero
     # runs a binary the estate does not, and an Office application on it
-    # spawns a shell — one rare execution and one anomalous lineage, which is
+    # spawns a shell - one rare execution and one anomalous lineage, which is
     # the conjunction this cluster was built for.
     #
     # The estate is forty workstations because it has to be. Both host
     # predicates are prevalence claims and the analyzer refuses to make one
     # over a handful of machines, so a demo with three would demonstrate the
-    # gate rather than the detector — and `tests/data/real.sysmon.jsonl.gz`
+    # gate rather than the detector - and `tests/data/real.sysmon.jsonl.gz`
     # already demonstrates the gate, on real telemetry.
     host_corpus = HostCorpusGenerator(seed=seed).generate(hours=6.0, start_epoch=start)
     carried = {"WS023.contoso.local", "WS031.contoso.local"}
@@ -1806,7 +1806,7 @@ def _write_demo_inventory(directory: Path, start_epoch: float) -> Path:
     address and the endpoint agent reports a computer name, and until something
     states that they are the same machine the queue carries two rows that do
     not corroborate each other. Nothing in this file is derived from the
-    telemetry — an inventory is a statement an operator makes, and deriving one
+    telemetry - an inventory is a statement an operator makes, and deriving one
     from observed traffic is a different piece of work with a different failure
     mode.
 
@@ -1817,7 +1817,7 @@ def _write_demo_inventory(directory: Path, start_epoch: float) -> Path:
     than a mapping count that would read like completeness.
 
     Dated four days before the capture starts, which is what a register
-    reconciled the week before an incident looks like — recent enough that
+    reconciled the week before an incident looks like - recent enough that
     `docs/inventory.md`'s staleness ladder leaves it unflagged, and dated at
     all so the demo does not quietly exercise the undated path.
     """

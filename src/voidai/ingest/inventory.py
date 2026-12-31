@@ -1,7 +1,7 @@
 """Local asset inventory files.
 
 An inventory answers one question: which machine held this address. Nothing
-here derives that answer — not from DHCP leases, not from reverse DNS, not
+here derives that answer - not from DHCP leases, not from reverse DNS, not
 from traffic. An inventory is a file an operator wrote, read from disk and
 from nowhere else, exactly like `voidai.ingest.ioc` and for the same reason
 (`docs/engineering-rules.md` rule 11).
@@ -10,7 +10,7 @@ from nowhere else, exactly like `voidai.ingest.ioc` and for the same reason
 
 `AnalysisContext.actor()` names the subject of a network finding. Without an
 inventory the best it can say is `ip:10.0.1.14`; with one it says
-`host:FINANCE-WS04`, which is the same claim made more precisely — and, more
+`host:FINANCE-WS04`, which is the same claim made more precisely - and, more
 usefully, it is the *same subject* the endpoint agent already reports, so
 network and host evidence land on one row of the queue instead of two.
 
@@ -39,7 +39,7 @@ it.
 *A wrong mapping is worse than none.* An inventory that
 names the wrong machine attaches a beacon to an innocent host with full
 confidence and a clean chain of custody, which is the one failure this project
-cannot tolerate — a citation is the thing an analyst is least likely to
+cannot tolerate - a citation is the thing an analyst is least likely to
 re-check.
 
 DHCP is what makes that failure ordinary rather than exotic. An address is not
@@ -48,20 +48,20 @@ the capture points at somebody else. So a mapping is scored by *when it was
 stated relative to the traffic it is being applied to*, and both numbers reach
 the evidence payload:
 
-  * stated within `STALE_AFTER_DAYS` of the capture — applied, unremarked.
-  * stated earlier than that — applied, and flagged `stale` with its age, so
+  * stated within `STALE_AFTER_DAYS` of the capture - applied, unremarked.
+  * stated earlier than that - applied, and flagged `stale` with its age, so
     an analyst reading the finding knows the name is an assertion of record
     rather than an observation.
-  * stated more than `MAX_AGE_DAYS` before the capture — **not applied at
+  * stated more than `MAX_AGE_DAYS` before the capture - **not applied at
     all**, and reported as dropped. This mirrors the 730-day floor in
     `docs/ioc.md`: past some age a record is not weak evidence, it is a
     different estate.
-  * stated *after* the capture ended — applied, and flagged. This is the
+  * stated *after* the capture ended - applied, and flagged. This is the
     sharper case and the easiest to miss: an inventory exported last week says
     nothing reliable about who held that address six months ago, and without
     the flag it resolves silently and confidently in exactly the direction a
     reader will not question.
-  * undated — applied, and flagged `undated`. As in `ioc.py`, an unknown date
+  * undated - applied, and flagged `undated`. As in `ioc.py`, an unknown date
     is not a recent one; what it costs here is the flag, because unlike a
     confidence score there is nothing to decay.
 
@@ -88,7 +88,7 @@ from voidai.lexicon.models import Artifact, Evidence
 INVENTORY_SUFFIX = ".inv"
 
 #: A mapping stated more than this many days before the capture is flagged.
-#: Roughly a quarter — long enough that a static estate is not nagged about,
+#: Roughly a quarter - long enough that a static estate is not nagged about,
 #: short enough that a DHCP lease will have turned over inside it.
 STALE_AFTER_DAYS = 90
 
@@ -111,7 +111,7 @@ _LABEL = re.compile(r"^[A-Za-z0-9_]([A-Za-z0-9_-]{0,61}[A-Za-z0-9_])?$")
 class CaptureWindow:
     """When the telemetry being analysed was recorded.
 
-    Age is measured against the capture and never against the clock — the same
+    Age is measured against the capture and never against the clock - the same
     rule `docs/ioc.md` states for indicator age, and for the same second
     reason: every ID in the Lexicon is content-addressed, so an age derived
     from `datetime.now()` would give the same run a different evidence ID
@@ -241,7 +241,7 @@ class Coverage:
             head += f", {self.dropped} dropped as expired"
         if not self.observed:
             return head
-        return f"{head} — resolved {self.matched} of {self.observed} observed address(es) ({self.fraction:.1%})"
+        return f"{head} - resolved {self.matched} of {self.observed} observed address(es) ({self.fraction:.1%})"
 
 
 class Inventory:
@@ -271,8 +271,8 @@ class Inventory:
         Two registers naming one address is the normal case once an estate has
         more than one source of truth. Rule 12 applies even though nothing is
         being ranked for display: with no tiebreaker the winner would depend on
-        directory iteration order, and a finding's subject — and therefore its
-        content-addressed ID — would change between runs over one capture.
+        directory iteration order, and a finding's subject - and therefore its
+        content-addressed ID - would change between runs over one capture.
         """
         existing = self.by_address.get(mapping.address)
         if existing is None or _outranks(mapping, existing):
@@ -294,7 +294,7 @@ class Inventory:
 
         What `AnalysisContext.ip_to_host` is populated from. A mapping too old
         to apply is absent here rather than present and marked, because
-        `actor()` reads a name or it does not — there is no third thing it
+        `actor()` reads a name or it does not - there is no third thing it
         could do with a mapping it has been told not to trust.
         """
         return {
@@ -357,7 +357,7 @@ def _valid_hostname(text: str) -> bool:
     Not a domain check: a bare NetBIOS name is one label and is the normal
     thing to find in an asset register, so unlike `ioc.classify` a single
     label is accepted here. What is rejected is anything that would make the
-    resulting `host:` entity meaningless — an empty name, a `#`, or something
+    resulting `host:` entity meaningless - an empty name, a `#`, or something
     that is plainly a second address.
     """
     hostname = text.strip().rstrip(".")
@@ -517,7 +517,7 @@ def resolution_evidence(mapping: Mapping, window: CaptureWindow) -> Evidence:
     else:
         summary += f" (stated {mapping.stated.isoformat()}, {-age}d after the capture began)"
     if staleness not in {"current", "unknown_window"}:
-        summary += f" — {staleness.replace('_', ' ')}"
+        summary += f" - {staleness.replace('_', ' ')}"
 
     payload: dict[str, object] = {
         "address": mapping.address,

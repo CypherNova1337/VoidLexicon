@@ -239,7 +239,7 @@ class Incident(BaseModel):
         top = max(self.findings, key=lambda f: (f.severity.rank if f.severity else 0, f.confidence))
         subjects = {f.subject.value for f in self.findings}
         host = top.subject.value if len(subjects) == 1 else f"{len(subjects)} hosts"
-        return f"{top.predicate.value.replace('_', ' ').title()} — {host}"
+        return f"{top.predicate.value.replace('_', ' ').title()} - {host}"
 
     def entities(self) -> list[Entity]:
         seen: dict[str, Entity] = {}

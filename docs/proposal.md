@@ -1,4 +1,4 @@
-# VoidLexicon — Executive Summary
+# VoidLexicon - Executive Summary
 
 **A local-first, evidence-bound agent runtime for cyber defence.**
 *Entry for the Hackers-Arise Wittgenstein AI Tournament.*
@@ -20,7 +20,7 @@ network. Detection itself takes about half a second.
 
 Security AI is mostly a language model holding a log file, asked politely not
 to make things up. It makes things up anyway, because nothing in the
-architecture prevents it — and in this domain a confident fabrication is worse
+architecture prevents it: and in this domain a confident fabrication is worse
 than silence. An invented IP address reads exactly like a real one, and an
 analyst who finds one invention stops trusting the other ninety-nine findings.
 
@@ -33,12 +33,12 @@ working a queue.
 ## 2. The central idea
 
 > *"The limits of my language mean the limits of my world."*
-> — Ludwig Wittgenstein, *Tractatus Logico-Philosophicus*, 5.6
+> - Ludwig Wittgenstein, *Tractatus Logico-Philosophicus*, 5.6
 
 At the centre is the **Lexicon**: a closed, typed vocabulary of eighteen
 propositions the system is permitted to assert, with a grammar fixing which
 nouns each verb accepts. An assertion outside it is not "low confidence". It is
-**unsayable** — it has no representation, so it cannot reach an analyst. Every
+**unsayable** - it has no representation, so it cannot reach an analyst. Every
 proposition that *is* sayable carries a chain of custody:
 
 ```
@@ -53,7 +53,7 @@ system, not by convention. Identifiers are content-addressed, so re-running an
 investigation reproduces the same IDs and last month's citations still resolve.
 
 The same rule governs measurement. Where a verb's defining signal cannot be
-measured, the verb is not scored low — it is not said. NetFlow records no
+measured, the verb is not scored low, it is not said. NetFlow records no
 direction, so on NetFlow the egress analyzer may not assert *exfiltration*.
 Four hosts cannot define "rare", so on a four-host estate the host analyzer
 emits nothing and says why.
@@ -69,13 +69,13 @@ telemetry ─▶ Ingest ─▶ Analyzers ─▶ Correlate ─▶ Reason ─▶ P
 
 **The language model never sees a raw log.** Detection is deterministic
 statistics. The model receives a few hundred tokens of already-grounded
-findings and does what it is genuinely good at — narrating a correlation and
-suggesting a next step — under a grammar, with every citation verified. That is
+findings and does what it is genuinely good at, narrating a correlation and
+suggesting a next step - under a grammar, with every citation verified. That is
 why it runs on a CPU, and why detection is identical with the model off.
 
 | Analyzer | Method |
 |---|---|
-| **Beaconing** | Interval regularity, schedule-floor tightness, payload uniformity, autocorrelation, coverage, destination rarity — over burst-coalesced arrivals |
+| **Beaconing** | Interval regularity, schedule-floor tightness, payload uniformity, autocorrelation, coverage, destination rarity, over burst-coalesced arrivals |
 | **Fan-out** | Destination breadth against revisit rate, per port |
 | **Volume and egress** | Egress ratio, volume against the host's own baseline, destination rarity, novelty |
 | **DNS tunnelling** | Label entropy, subdomain cardinality, query length, qtype skew |
@@ -87,7 +87,7 @@ why it runs on a CPU, and why detection is identical with the model off.
 Seven combine their signals with a **weighted geometric mean**, never an
 average: an average lets one strong signal carry a detection alone, which is
 how a software updater gets reported as C2 or a nightly backup as exfiltration.
-Threat intel is the deliberate exception — a list match is scored only on what
+Threat intel is the deliberate exception - a list match is scored only on what
 the feed declares, because letting volume raise it would report VoidLexicon's
 own observation as corroboration of the feed.
 
@@ -105,7 +105,7 @@ shell is executed in the test suite against hostile input.
 
 ## 4. Results
 
-**Real botnet traffic — CTU-13** (CC-BY, per-flow ground truth):
+**Real botnet traffic - CTU-13** (CC-BY, per-flow ground truth):
 
 | | Scenario 3 (Rbot, 66.8h) | Scenario 6 (Menti, 2.15h) |
 |---|---|---|
@@ -115,7 +115,7 @@ shell is executed in the test suite against hostile input.
 | Throughput · peak memory | 114k rec/s · 2.7 GB | 105k rec/s · 0.6 GB |
 
 Ranking is the whole story. Beaconing alone puts scenario 6's C2 at 376 of 415;
-the findings above it are *genuinely* beacon-like — machine-timed traffic at
+the findings above it are *genuinely* beacon-like - machine-timed traffic at
 exact intervals, none of it labelled botnet. What separates a compromised host
 is that it does several suspicious things at once.
 The rank is the bot the CTU-13 authors document, confirmed by the labels.
@@ -124,12 +124,12 @@ The rank is the bot the CTU-13 authors document, confirmed by the labels.
 tunnelling analyzer emits nothing.
 
 **Inside a Pi's envelope, measured.** `tools/envelope.py` runs the pipeline in
-a cgroup with memory and swap pinned to one value — what a swapless board
+a cgroup with memory and swap pinned to one value - what a swapless board
 enforces. The 66-hour capture completes inside 2,200 MB with all eight
 analyzers, peaking near 2.1 GB, and returns the infected host at its
 unconstrained rank: a 4GB board clears it with ~1.5 GB spare. Held to one core
 it takes six minutes and still ranks the host second. `voidai demo` completes
-inside 192 MB. This is not an ARM test — the kernel reproduces memory and cores
+inside 192 MB. This is not an ARM test - the kernel reproduces memory and cores
 exactly; the instruction set cannot be.
 
 **The language layer.** Qwen2.5-1.5B at 4-bit on four CPU threads, on the
@@ -144,15 +144,15 @@ completes.
 | Principle | How |
 |---|---|
 | **1. Independent, local** | No API, no cloud, no account. Runs with the interface down. |
-| **2. Lightweight** | CPU-only detection; every run prints joules — ~0.5 s and ~15 J (estimated) for 79,300 records. |
+| **2. Lightweight** | CPU-only detection; every run prints joules - ~0.5 s and ~15 J (estimated) for 79,300 records. |
 | **3. Open-source models** | Qwen2.5 (Apache-2.0) measured; any GGUF model loads. |
 | **4. Your data is yours** | Nothing leaves the machine, asserted by test. The model never sees a raw log. |
-| **5. Small is beautiful** | 1.5B–4B target; the model reads hundreds of tokens, never gigabytes. |
+| **5. Small is beautiful** | 1.5B-4B target; the model reads hundreds of tokens, never gigabytes. |
 | **6. Curated data** | Every corpus labelled, seeded and documented. The Lexicon is itself curated. |
 | **7. Semi-autonomous** | It proposes; a human disposes. No code path blocks an address or kills a process. |
 | **8. Agile** | A new analyzer is one file and one registry line; the last four arrived this way. |
 | **9. ARM** | Pure Python, no compiled core, no CUDA; deployment guide for the Pi 5. |
-| **10. Neural networks are one way** | Detection uses none — robust statistics, entropy, graph correlation. The model is confined to language. |
+| **10. Neural networks are one way** | Detection uses none, solid statistics, entropy, graph correlation. The model is confined to language. |
 | **11. Secure** | No network, no execution path, no privileged access. |
 
 Principle 10 shaped everything: a language model is a poor detector and an
@@ -160,7 +160,7 @@ excellent explainer. Every accuracy number above was produced without one.
 
 ## 6. What is not done
 
-**Energy is estimated, not measured** — no RAPL or ARM hardware yet, and every
+**Energy is estimated, not measured**, no RAPL or ARM hardware yet, and every
 figure says so. A Pi 5 with an INA219 shunt closes it.
 
 **Sensitivity is mostly synthetic.** Beaconing and fan-out are ranked on real
@@ -183,14 +183,14 @@ TLS, so only three analyzers can fire on it.
 Every Pi figure in this summary comes from an ordinary x86 Linux machine on
 which the kernel enforced a 4 GB Pi 5's memory limit and capped its cores. That
 shows whether VoidLexicon fits. It cannot show how it behaves on the Pi's ARM
-processor, how fast it runs there, or what it draws from the wall — and no Pi
+processor, how fast it runs there, or what it draws from the wall, and no Pi
 was available before this deadline.
 
 As a semi-finalist, VoidLexicon would run on a Raspberry Pi 5 with 4 GB of RAM
 and an INA219 current sensor on its power rail: one purchase that closes both
-hardware items above. On the board itself —
+hardware items above. On the board itself - 
 
-- **Re-measured:** memory, detection time, the CTU-13 ranks, the language
+- Re-measured: memory, detection time, the CTU-13 ranks, the language
   layer, and the envelope figures in section 4.
 - **Measured for the first time:** energy, in joules from the sensor rather
   than estimated.
@@ -200,7 +200,7 @@ hardware items above. On the board itself —
 ## 8. What real data changed
 
 The most useful thing in this project is the list of assumptions that were
-wrong until real traffic proved them wrong — each invisible on synthetic data,
+wrong until real traffic proved them wrong - each invisible on synthetic data,
 because the generator shared the detector's assumptions. A symmetry measure
 that scored our own generator's jitter rather than C2; a beacon arriving as 384
 NetFlow records with a 0.15-second median interval; the textbook "server has

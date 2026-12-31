@@ -2,7 +2,7 @@
 
 The most important tests here are the ones that assert *nothing* is emitted.
 Both predicates are estate-relative, so the failure mode that matters is not a
-missed detection — it is the analyzer speaking confidently over an estate too
+missed detection - it is the analyzer speaking confidently over an estate too
 small to support the claim, where every binary ever run is rare exactly once.
 
 `TestTheGate` covers that against real attack telemetry containing a real true
@@ -173,7 +173,7 @@ class TestDetection:
     ) -> None:
         """A legitimate installer in a user's Downloads folder, run once.
 
-        Rare image, writable path, single execution — indistinguishable from a
+        Rare image, writable path, single execution - indistinguishable from a
         dropped payload by everything this analyzer measures. It is planted
         deliberately and counted, rather than tuned away: a threshold moved
         until the corpus looks clean is a threshold fitted to the corpus.
@@ -202,7 +202,7 @@ class TestDetection:
 
         Raw edge rarity cannot tell it from `winword.exe -> cmd.exe`: both are
         one host out of forty. Conditioning on how widespread each end is
-        separates them completely — msbuild runs on one machine, so its
+        separates them completely - msbuild runs on one machine, so its
         parentage is entirely typical of msbuild.
         """
         reported = {i for _h, i in _keys(findings, Predicate.EXHIBITS_ANOMALOUS_LINEAGE)}
@@ -252,7 +252,7 @@ class TestSubsumption:
         assert rare & lineage == set()
 
     def test_the_rare_claim_wins_for_a_novel_binary(self, corpus, findings) -> None:
-        """Not because it is more severe — it is the MEDIUM one — but because
+        """Not because it is more severe - it is the MEDIUM one - but because
         it names what is actually unusual. A binary the estate has never run
         trivially arrives on an edge the estate has never seen."""
         rare = _keys(findings, Predicate.EXECUTES_RARE_PROCESS)
@@ -321,7 +321,7 @@ class TestRule4Caps:
 
         A compromised machine can run thousands of distinct binaries by
         itself. Without a per-host ceiling it takes every slot and the rest of
-        the estate is invisible — which is the alert flood this project exists
+        the estate is invisible - which is the alert flood this project exists
         to prevent, arriving from inside it.
         """
         # The estate needs more ordinary images than dropped ones, or the
@@ -363,7 +363,7 @@ class TestRule4Caps:
 
         Suppressing the lineage twin using the *capped* rare-process list
         means every novel binary the ceiling dropped comes back under the
-        other predicate — and to the correlator that is a second independent
+        other predicate - and to the correlator that is a second independent
         behaviour of the host, which is the promotion the subsumption exists
         to prevent. Scoring is completed for both before either is capped.
         """
@@ -537,7 +537,7 @@ class TestGrammar:
             assert finding.object.type is EntityType.PROCESS
 
     def test_the_two_image_normalisers_agree(self, corpus) -> None:
-        """One rule, two spellings — a Python function and a Polars expression.
+        """One rule, two spellings - a Python function and a Polars expression.
 
         `dnstunnel` keeps `registered_domain` and `registered_domain_expr` in
         step with a test for exactly this reason: two implementations that
@@ -562,7 +562,7 @@ class TestAncestry:
         """A collector replaying a spool writes the same record twice.
 
         The depth bound alone stops the walk, so a test that only asserts
-        termination passes with the guard removed — it was one of two here
+        termination passes with the guard removed - it was one of two here
         that did, which is why rule 8 asks for the fix to be broken. What the
         visited set actually buys is the *content*: without it a two-node
         cycle reports `a -> b -> a -> b`, an ancestry that never happened, in
@@ -584,7 +584,7 @@ class TestAncestry:
         """`parent_image` is null at the root, and a default join deletes it.
 
         A process whose parent started before the capture window has no parent
-        record — which is exactly the shape of the first execution on a host
+        record - which is exactly the shape of the first execution on a host
         the sensor started watching mid-intrusion. Pass two joins on
         (host, parent, image), so without `nulls_equal` every one of those
         rows silently disappears between the two passes and the analyzer
@@ -655,7 +655,7 @@ class TestBenchmarkScoring:
         """The two halves cannot see each other's plants, by design.
 
         An image the estate has never run cannot be found by a measure of how
-        unusual its parentage is — it has no other parentage to compare
+        unusual its parentage is - it has no other parentage to compare
         against. Counting every plant against both predicates would report a
         50% miss rate for a detector behaving exactly as specified, which is
         the shape section 9 avoided by counting a dictionary generator as a

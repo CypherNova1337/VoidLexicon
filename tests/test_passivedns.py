@@ -3,7 +3,7 @@
 `tests/data/real.passivedns` is a genuine excerpt from a Stratosphere malware
 capture: Akamai chains, Mozilla update services, Google notifications,
 OneNote CDN endpoints. It is here because the false-positive half of DNS
-tunnelling detection is the half a generator cannot honestly test — real DNS
+tunnelling detection is the half a generator cannot honestly test - real DNS
 is stranger than anything worth writing by hand, and staying quiet across it
 is the property that decides whether the analyzer is usable.
 """

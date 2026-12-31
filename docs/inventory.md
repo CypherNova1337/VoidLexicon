@@ -3,12 +3,12 @@
 An inventory answers one question: which machine held this address. VoidLexicon
 reads it from a file an operator has placed on disk. It does not query DHCP,
 resolve names, consult a CMDB over the network, or infer the answer from the
-traffic in front of it — the same commitment as `docs/ioc.md`, for the same
+traffic in front of it: the same commitment as `docs/ioc.md`, for the same
 reason, and asserted by the same test suite.
 
 The inference ban is worth stating separately from the network ban, because
 the tempting shortcut here is not an HTTP call. It is deriving mappings from
-observed data — a DHCP log, a reverse lookup, "this address always talks to
+observed data, a DHCP log, a reverse lookup, "this address always talks to
 that name". Every one of those is a different piece of work with a different
 failure mode, and none of them is this one. An inventory is a statement an
 operator makes and stands behind.
@@ -40,7 +40,7 @@ to nine. Nothing else in the pipeline changes.
 Anywhere `voidai run` can see them, exactly as with `.ioc`:
 
 ```bash
-# Alongside the telemetry — anything ending .inv, at any depth
+# Alongside the telemetry - anything ending .inv, at any depth
 voidai run /captures/2018-04-04/
 
 # Or kept separately and pointed at
@@ -64,7 +64,7 @@ were dropped as too old, what fraction of the addresses in the capture they
 resolved, every mapping whose date is worth a second look, and the first line
 it could not parse. Coverage and staleness need the telemetry as well as the
 inventory, because both are measured against the capture rather than against
-today — pass `--telemetry` or they are reported as unmeasured.
+today - pass `--telemetry` or they are reported as unmeasured.
 
 ---
 
@@ -90,7 +90,7 @@ review and grepped during an incident.
 ### The header
 
 `# key: value` lines **before the first mapping** configure the register.
-After that point a `#` line is an ordinary comment — so an operator annotating
+After that point a `#` line is an ordinary comment: so an operator annotating
 a block halfway down a file cannot silently restate the provenance of
 everything above it.
 
@@ -116,7 +116,7 @@ An address, then a hostname, then optional `key=value` attributes:
 Dates are read in the formats `docs/ioc.md` lists. A date that cannot be read
 is an **unknown** date, not a guessed one.
 
-The address must parse as IPv4 or IPv6 — no CIDR, and no prefix walk at lookup
+The address must parse as IPv4 or IPv6 - no CIDR, and no prefix walk at lookup
 time. `10.0.1.0/24 -> FINANCE` would name a floor, and a finding asserting
 that a beacon came from an entire subnet is worse than one that admits it
 knows only the address.
@@ -126,8 +126,8 @@ its own is exactly what an asset register contains, and it names one machine
 rather than a whole TLD. Underscores are tolerated because NetBIOS names reach
 registers with underscores in them.
 
-A line that is not a plausible mapping — one token, an unparseable address, a
-hostname that is really a second address — is skipped, counted, and reported
+A line that is not a plausible mapping - one token, an unparseable address, a
+hostname that is really a second address: is skipped, counted, and reported
 by `voidai doctor` with the line as written. One fat-fingered entry must not
 cost the other three hundred and ninety-nine.
 
@@ -137,7 +137,7 @@ cost the other three hundred and ninety-nine.
 
 **A wrong mapping is worse than none.** An inventory naming the wrong machine
 attaches a beacon to an innocent host with full confidence and a clean chain
-of custody — and a citation is the thing an analyst is least likely to
+of custody - and a citation is the thing an analyst is least likely to
 re-check. This is the one failure this project cannot tolerate.
 
 DHCP is what makes that failure ordinary rather than exotic. An address is not
@@ -162,7 +162,7 @@ this estate, it describes a different one.
 
 **The fourth row is the sharp one.** An inventory exported last week says
 nothing reliable about who held that address six months ago, and it is the
-case that will pass unexamined — a *fresh* file feels like the safe kind, and
+case that will pass unexamined - a *fresh* file feels like the safe kind, and
 a reader checking provenance will see a recent date and stop. It resolves
 silently and confidently in exactly the direction nobody questions. So a
 mapping stated after the traffic it is naming carries the flag too, and the
@@ -176,7 +176,7 @@ reproducible: every ID in the Lexicon is content-addressed, so an age derived
 from `datetime.now()` would give the same run a different evidence ID every
 day, and last week's citations would resolve to nothing.
 
-A capture VoidLexicon cannot date — no timestamped records at all — has no window,
+A capture VoidLexicon cannot date (no timestamped records at all) has no window,
 and every mapping in it is reported as unjudged rather than judged against
 today.
 
@@ -214,14 +214,14 @@ ev_40e77cfeeadfa8  10.0.1.14 is FINANCE-WS04, per corp-asset-register
 The artifact is the file and the line, so an analyst can open the statement
 and read it as the operator wrote it. The payload carries the address, the
 hostname, the register, the date stated, the capture start, the age in days,
-and the staleness verdict — everything needed to decide whether to believe the
+and the staleness verdict, everything needed to decide whether to believe the
 name, at the point where the name is used.
 
 A finding that did not resolve carries no such evidence, and its ID is
 byte-identical to what it would have been with no inventory file present. A
-finding whose subject came from host telemetry rather than from an address —
+finding whose subject came from host telemetry rather than from an address -
 `host:FINANCE-WS04 executes_rare_process`, asserted from Sysmon's computer
-name — never resolves anything and so never picks one up either; its identity
+name, never resolves anything and so never picks one up either; its identity
 does not move because a file appeared on disk beside the capture.
 
 ---
@@ -233,7 +233,7 @@ improvement, and a mapping count cannot tell you which you have. So both
 `voidai doctor` and the run receipt report the fraction:
 
 ```
-inventory   1 of 1 mapping(s) applied — resolved 1 of 109 observed address(es) (0.9%)
+inventory   1 of 1 mapping(s) applied - resolved 1 of 109 observed address(es) (0.9%)
 ```
 
 The denominator is the distinct **source** addresses the capture contains,
@@ -251,8 +251,8 @@ statement beats an undated one; and two statements genuinely indistinguishable
 by date fall back to the file path and line they were written on.
 
 That last tiebreaker is not decoration. Without it the winner would depend on
-directory iteration order, and a finding's subject — and therefore its
-content-addressed ID — would differ between two runs over one capture. Rule 12
+directory iteration order, and a finding's subject: and therefore its
+content-addressed ID: would differ between two runs over one capture. Rule 12
 of `docs/engineering-rules.md` applies to a join as much as to a top-N.
 
 ---
@@ -271,8 +271,8 @@ worse than an honest address.
 **Time-ranged mappings.** An address that held two machines during one capture
 is a real case and this format cannot express it; today the more recent
 statement wins for the whole window. The right fix is a `from=`/`until=` pair
-scoped per mapping, and it is not here because a half-implemented one — where
-the ranges are read but the analyzers still resolve once per run — would look
+scoped per mapping, and it is not here because a half-implemented one - where
+the ranges are read but the analyzers still resolve once per run - would look
 like it worked.
 
 **Any retrieval at all.** Engineering rule 11, asserted by

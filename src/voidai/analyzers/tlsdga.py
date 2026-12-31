@@ -1,7 +1,7 @@
 """TLS fingerprints and algorithmically generated domains.
 
-Two claims about the same stage of an intrusion — how an implant finds its
-controller, and what it looks like when it gets there — sharing one analyzer
+Two claims about the same stage of an intrusion - how an implant finds its
+controller, and what it looks like when it gets there - sharing one analyzer
 because they share a shape: **both are measurements of rarity and structure
 over telemetry that is frequently not there at all.**
 
@@ -16,15 +16,15 @@ day from a seed and tries each; the operator registers one. That leaves a very
 particular fingerprint in DNS:
 
     nxdomain rate           the algorithm generates many names and only the
-                            registered one resolves — the signal a DGA cannot
+                            registered one resolves - the signal a DGA cannot
                             avoid without abandoning the technique
     character improbability the names were not chosen by a person, and an
                             English character model says so
     structure               digit runs and consonant runs a brand name would
                             not carry
 
-Names are measured as **registered domains** — `k7jf2plqx.biz`, not
-`www.k7jf2plqx.biz` — because the registered domain is the unit the algorithm
+Names are measured as **registered domains** - `k7jf2plqx.biz`, not
+`www.k7jf2plqx.biz` - because the registered domain is the unit the algorithm
 mints, the unit an operator buys, and the unit a responder blocks.
 
 ### Entropy is not used here, and that is a measurement rather than a taste
@@ -34,7 +34,7 @@ the Shannon entropy the DNS tunnelling analyzer already computes. It does not
 work at this length. A second-level label is 6 to 20 characters and
 per-character entropy is bounded by `log2(len)`, so over short strings it
 measures length rather than randomness: real registered labels average 0.855
-of their maximum, random alphabetic strings 0.893, and hex strings 0.807 —
+of their maximum, random alphabetic strings 0.893, and hex strings 0.807 - 
 four points of separation, pointing the *wrong way* on the hex families.
 
 `analyzers/ngrams.py` replaces it with a bigram model over an embedded English
@@ -47,7 +47,7 @@ frequency table, is in that module and in `docs/benchmarks.md` §9.
 The NXDOMAIN rate has to be measured over a *group* of names: one name that
 failed to resolve is not a rate, and the one name in a DGA family that
 *succeeds* is the interesting one. The group used here is
-`(source, public suffix)` — every registered domain one host resolved under
+`(source, public suffix)` - every registered domain one host resolved under
 `.biz`, or under `.com`.
 
 Deliberately, that group is **not** narrowed to the names that already look
@@ -65,8 +65,8 @@ own shape and from the resolution behaviour of the family it belongs to.
 
 ### rcode is often missing, and then the strongest component is gone
 
-`dns.log` carries `rcode`. `passivedns` does not — it reconstructs
-question/answer pairs from a capture and records no failure code — and it is
+`dns.log` carries `rcode`. `passivedns` does not - it reconstructs
+question/answer pairs from a capture and records no failure code - and it is
 the only source of *real* query names this project has. So on the corpus that
 measures this analyzer's specificity, its heaviest signal is unavailable.
 
@@ -79,7 +79,7 @@ a tenth of a family's queries has described that tenth.
 **The predicate survives, and that is not the same call as in `egress.py`.**
 There, the missing `resp_bytes` *was* the word "outbound" in `exfiltrates_to`,
 so the verb became unsayable. Here the verb is
-`resolves_algorithmic_domain` — the Lexicon defines it as a domain "whose
+`resolves_algorithmic_domain` - the Lexicon defines it as a domain "whose
 structure is consistent with algorithmic generation", and structure is exactly
 what the character model measures. `rcode` is the strongest evidence for the
 claim; it is not the claim. What it does change is the *confidence*, which
@@ -96,7 +96,7 @@ produces.
 
 That is the entire claim, and it is a *prevalence* claim. No geometric mean of
 loosely-related quantities is assembled to make it resemble the behavioural
-analyzers — the mistake `intel.py` was warned against and avoided. Two things
+analyzers - the mistake `intel.py` was warned against and avoided. Two things
 are measured, and they are the measurement and the confidence in it:
 
     fingerprint_rarity  estate-wide prevalence, via `destination_rarity()`
@@ -129,12 +129,12 @@ difference so an operator can act on it.
 
 Split, and reported separately because the halves rest on different evidence.
 
-**DGA specificity is real** — `tests/data/real.passivedns`, and measured
+**DGA specificity is real** - `tests/data/real.passivedns`, and measured
 without the `nxdomain_rate` component, which makes it a conservative figure.
 **DGA sensitivity is synthetic**: public DGA feeds exist, but nothing is
 fetched at runtime or at test time and no redistribution licence was verified,
 so no real corpus was vendored. **Both halves of the TLS measurement are
-synthetic** — no openly-licensed `ssl.log` corpus carrying JA3 was reachable.
+synthetic** - no openly-licensed `ssl.log` corpus carrying JA3 was reachable.
 `docs/benchmarks.md` §9 says so in the same sentence as every number.
 
 No language model is involved at any point.
@@ -161,7 +161,7 @@ from voidai.lexicon import Artifact, Entity, EntityType, Evidence, Finding, Pred
 #:
 #: `nxdomain_rate` keeps the weight originally assigned to it: it is the
 #: signal a DGA cannot avoid. The other two split what was assigned to
-#: entropy and structure, in the ratio that measured best — see below.
+#: entropy and structure, in the ratio that measured best - see below.
 _DGA_WEIGHTS = {
     "nxdomain_rate": 0.34,
     "bigram_improbability": 0.56,
@@ -198,7 +198,7 @@ def split_registered(name: str) -> tuple[str, str] | None:
     """Reduce a query name to `(second-level label, public suffix)`.
 
     `www.k7jf2plqx.biz` becomes `("k7jf2plqx", "biz")`. Returns `None` for a
-    name with no label left of its suffix — a bare `com`, or an empty string —
+    name with no label left of its suffix - a bare `com`, or an empty string - 
     which is not a registrable name and cannot have been generated by one.
 
     The suffix reduction is `dnstunnel.registered_domain`, reused rather than
@@ -262,8 +262,8 @@ class TlsDgaConfig:
     #: The cliff is between five and six, and it is sheer. Six is taken
     #: rather than a rounder eight: the ceiling and the 0.104 margin are
     #: identical from six upward, so every character above it discards
-    #: coverage — 68 of the fixture's registered labels are scored at six
-    #: against 43 at eight — while buying no measured specificity. The cost
+    #: coverage - 68 of the fixture's registered labels are scored at six
+    #: against 43 at eight - while buying no measured specificity. The cost
     #: that remains is a generation family minting names of five characters
     #: or fewer, which this analyzer will not see.
     min_label_length: int = 6
@@ -273,7 +273,7 @@ class TlsDgaConfig:
     #: on a tenth of the family describes that tenth, not the family.
     min_rcode_coverage: float = 0.5
     #: NXDOMAIN share at which the component scores 0 and 1. Ordinary browsing
-    #: produces a few percent — typos, stale bookmarks, search-bar mistakes —
+    #: produces a few percent - typos, stale bookmarks, search-bar mistakes - 
     #: so the floor is above zero rather than at it.
     nxdomain_floor: float = 0.10
     nxdomain_ceiling: float = 0.70
@@ -292,7 +292,7 @@ class TlsDgaConfig:
     #:
     #: **Set from the real fixture, because the synthetic corpus cannot set
     #: it.** Every threshold between 0.35 and 0.85 finds all three detectable
-    #: families in `DgaCorpusGenerator` and none of its decoys — the corpus
+    #: families in `DgaCorpusGenerator` and none of its decoys - the corpus
     #: says only that the answer lies in a wide band. The binding constraint
     #: is `tests/data/real.passivedns`, whose worst case is `crwdcntrl.net` at
     #: 0.546 and `msftncsi.com` at 0.519: real consonant-heavy service
@@ -303,7 +303,7 @@ class TlsDgaConfig:
     dga_high_threshold: float = 0.85
 
     #: Findings per family. A DGA mints hundreds of names a day and a finding
-    #: for each would be the alert flood this project exists to prevent — so
+    #: for each would be the alert flood this project exists to prevent - so
     #: the family is reported through a handful of exemplars, with the
     #: family-wide measurement on every one of them.
     max_per_family: int = 3
@@ -330,12 +330,12 @@ class TlsDgaConfig:
     #: and it is the rule rather than the number that should be trusted: no
     #: real `ssl.log` corpus was available to calibrate against, and the value
     #: was set after watching a two-host minority browser build score 0.665 in
-    #: a 45-host synthetic estate — a corpus written by the same hand as the
+    #: a 45-host synthetic estate - a corpus written by the same hand as the
     #: detector. `docs/benchmarks.md` §9 says so.
     tls_threshold: float = 0.70
     #: Deliberately an order of magnitude below the DGA cap. This predicate
     #: fires on prevalence alone and cannot raise a host's rank by itself, so
-    #: it is enrichment rather than a queue entry — the same reasoning that
+    #: it is enrichment rather than a queue entry - the same reasoning that
     #: caps `contacts_rare_destination` in `egress.py`.
     max_tls_findings: int = 20
 
@@ -421,7 +421,7 @@ def score_domain(
     """Measure one registered domain. Returns None if it cannot be measured.
 
     Separated from the Polars and Lexicon plumbing so the mathematics can be
-    tested against hand-built inputs — including the ones where the NXDOMAIN
+    tested against hand-built inputs - including the ones where the NXDOMAIN
     rate is absent, which is the case that carries the rule this analyzer
     exists to get right.
 
@@ -487,7 +487,7 @@ def score_fingerprint(
     """Measure one (host, client fingerprint) pair.
 
     Returns None when the estate is too small for prevalence to mean anything,
-    or when the fingerprint is not rare. Neither is a low score — both are
+    or when the fingerprint is not rare. Neither is a low score - both are
     cases where the question this predicate asks has no answer here, and a
     number would be an answer.
     """
@@ -695,14 +695,14 @@ class TlsDgaAnalyzer(BaseAnalyzer):
 
         Exemplars are chosen by *resolution first*, score second. A DGA family
         is a few hundred names that failed and one that worked, and the one
-        that worked is the C2 — reporting the three most improbable names
+        that worked is the C2 - reporting the three most improbable names
         while omitting the only one that resolved would hand the analyst the
         least useful members of the set. Where response codes are unavailable
         the sort collapses to score alone, which is all that is known.
 
         Both sorts end on the label, and that is not decoration. A generated
         family produces hundreds of names scoring an identical 1.0, so the
-        order of equal scores decides which three are reported — and without a
+        order of equal scores decides which three are reported - and without a
         total order that comes from `group_by`, which Polars does not promise
         to keep stable. Two runs over the same capture then emit different
         exemplars and therefore different finding IDs, which would quietly

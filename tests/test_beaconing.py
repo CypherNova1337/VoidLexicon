@@ -111,7 +111,7 @@ def findings(corpus):  # type: ignore[no-untyped-def]
 
 class TestBeaconingAnalyzer:
     def test_finds_the_planted_implants(self, corpus, findings) -> None:  # type: ignore[no-untyped-def]
-        """One documented miss at default settings — see the test below."""
+        """One documented miss at default settings - see the test below."""
         detected = {(f.subject.value, f.object.value) for f in findings}
         missed = [
             i.label for i in corpus.implants if (i.src_ip, i.dst_ip) not in detected
@@ -164,7 +164,7 @@ class TestBeaconingAnalyzer:
         assert top.severity == Severity.CRITICAL
 
     def test_results_are_deterministic(self, corpus) -> None:  # type: ignore[no-untyped-def]
-        """Same input, same finding IDs — the basis of the regression suite."""
+        """Same input, same finding IDs - the basis of the regression suite."""
         ctx = AnalysisContext(connections=corpus.connections)
         first = [f.id for f in BeaconingAnalyzer().analyze(ctx)]
         second = [f.id for f in BeaconingAnalyzer().analyze(ctx)]
@@ -206,7 +206,7 @@ class TestStreamingEquivalence:
     """A lazy context must produce byte-identical findings to an eager one.
 
     The two-pass streaming path exists to keep peak memory proportional to
-    candidate pairs rather than to records — 7.2GB down to 2.7GB on the
+    candidate pairs rather than to records - 7.2GB down to 2.7GB on the
     66-hour CTU-13 scenario. It is only worth having if it changes nothing
     else, so that equivalence is asserted rather than assumed.
     """

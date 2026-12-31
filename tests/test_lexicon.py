@@ -49,7 +49,7 @@ def domain() -> Entity:
 
 
 class TestContentAddressing:
-    """Reproducible IDs — the property that makes citations durable."""
+    """Reproducible IDs - the property that makes citations durable."""
 
     def test_identical_content_yields_identical_id(self, artifact: Artifact) -> None:
         twin = Artifact(source="conn.log", locator="line:100", excerpt="different excerpt")

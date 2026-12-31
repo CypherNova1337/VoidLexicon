@@ -2,7 +2,7 @@
 
 `voidai bench` regenerates a labelled corpus from a fixed seed, writes it out
 as a real Zeek log, reads it back through the production parser, runs the
-production analyzers, and scores the findings against ground truth — while
+production analyzers, and scores the findings against ground truth - while
 metering its own energy consumption.
 
 Going through the file on disk rather than passing frames in memory is
@@ -161,7 +161,7 @@ def score_egress(findings: list[Finding], corpus: EgressCorpus) -> DetectionScor
 
     Matching ignores which of the three predicates was emitted. A 600KB
     upload to a rare new address is real, and `contacts_rare_destination` is
-    the strongest claim the evidence supports for it — scoring that as a miss
+    the strongest claim the evidence supports for it - scoring that as a miss
     would penalise the analyzer for not overstating what it measured.
 
     A false positive is named with the decoy it fell for, because "one false
@@ -234,7 +234,7 @@ class DgaBenchmarkResult:
     Its own corpus and its own score, like the egress result above. The DGA
     half and the TLS half are also kept apart from each other, because one is
     validated against a real corpus for specificity and the other is not
-    validated against real data at all — averaging them would produce a number
+    validated against real data at all - averaging them would produce a number
     whose provenance nobody could state.
     """
 
@@ -264,7 +264,7 @@ def score_host(findings: list[Finding], corpus: HostCorpus) -> DetectionScore:
     """Match findings to planted executions, per predicate.
 
     Scored on (host, image) for both predicates, because that is what the
-    finding names — a lineage finding's object is the child process, and the
+    finding names - a lineage finding's object is the child process, and the
     parent is inside the evidence rather than in the proposition.
 
     A plant is scored **only against the predicate it was planted for**. Three
@@ -273,7 +273,7 @@ def score_host(findings: list[Finding], corpus: HostCorpus) -> DetectionScore:
     design: an image the estate has never run cannot be found by a measure of
     how unusual its parentage is, since it has no other parentage to compare.
     Counting each plant against both would report a 50% miss rate for a
-    detector behaving exactly as specified — the mistake section 9 avoided by
+    detector behaving exactly as specified - the mistake section 9 avoided by
     counting a dictionary generator as a miss and saying so, rather than
     dropping it from the denominator.
     """
@@ -319,7 +319,7 @@ def run_host_benchmark(
     Through the file rather than the frame, for the reason `run_benchmark`
     gives. Here it earns its keep twice over: the parser prefers the sensor's
     `UtcTime` over the shipper's `@timestamp`, and it reads Sysmon's own
-    PascalCase field names rather than the normalised schema's — neither of
+    PascalCase field names rather than the normalised schema's - neither of
     which a benchmark handed a ready-made frame would exercise at all.
     """
     corpus = HostCorpusGenerator(seed=seed).generate(hours=hours)
@@ -355,8 +355,8 @@ def score_dga(findings: list[Finding], corpus: DgaCorpus) -> DetectionScore:
     would be the alert flood the cap exists to prevent.
 
     The dictionary-concatenation family is counted as a **miss**, not excluded.
-    It is a real DGA family that this analyzer's character model cannot see —
-    `analyzers/ngrams.py` explains why — and dropping it from the denominator
+    It is a real DGA family that this analyzer's character model cannot see - 
+    `analyzers/ngrams.py` explains why - and dropping it from the denominator
     would turn a documented limitation into a better-looking recall figure.
     """
     score = DetectionScore()

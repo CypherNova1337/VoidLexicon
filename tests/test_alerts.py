@@ -110,7 +110,7 @@ class TestEveParsing:
         self, tmp_path: Path, absent: str
     ) -> None:
         """Not every producer of `eve.json` is Suricata itself, and the ones
-        that reshape it — a shipper, a trimmed template, an older release —
+        that reshape it - a shipper, a trimmed template, an older release - 
         drop keys. Asking a struct for a field it lacks throws, so a single
         missing key used to cost the entire log."""
         record = json.loads(event(1_750_000_000.0, "10.0.0.5", "ET TROJAN Foo", 1))

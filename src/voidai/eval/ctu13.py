@@ -14,7 +14,7 @@ dishonest in a direction that happens to flatter nobody.
 A bot does far more than call home. The CTU-13 botnet labels cover spam runs,
 ICMP floods, port scans, click fraud, and peer-to-peer chatter. A *beaconing*
 detector is supposed to find the periodic check-in channel and ignore the
-rest — flagging a spam burst as beaconing would be a bug, not a success. So
+rest - flagging a spam burst as beaconing would be a bug, not a success. So
 recall measured against all botnet traffic would punish the analyzer for being
 correct, and its complement would reward a detector that simply alerted on
 everything the infected host did.
@@ -25,18 +25,18 @@ score 1.000 by construction.
 
 ## What is measured instead
 
-**Infected-host detection** — did the analyzer surface the compromised host at
+**Infected-host detection** - did the analyzer surface the compromised host at
 all? This is the operational question a SOC actually asks, and it is derived
 from the labels rather than from anything the detector computed.
 
-**Pair precision** — of the source→destination pairs flagged as beaconing,
+**Pair precision** - of the source→destination pairs flagged as beaconing,
 what fraction carry botnet labels? Non-circular, and directly interpretable:
 it is the analyst's false-alarm rate. Scoped to `beacons_to` deliberately,
 even though three analyzers now run: mixing predicates into one precision
 figure would produce a number that changes whenever the analyzer mix changes
 and means nothing on either side of the change.
 
-**Alert burden** — findings per hour of capture. A detector with excellent
+**Alert burden** - findings per hour of capture. A detector with excellent
 precision that emits four hundred alerts a day is still unusable, and this is
 the number that says so.
 """
@@ -91,7 +91,7 @@ class Scenario:
     duration_hours: float
     #: The compromised hosts the CTU-13 authors document for this capture.
     #: Scoring counts a host as infected only when it is documented here *and*
-    #: the labels confirm it — see `_infected`. Never an input to detection.
+    #: the labels confirm it - see `_infected`. Never an input to detection.
     #: Empty for a capture this module does not recognise, which then falls
     #: back to the labels alone.
     documented_infected: tuple[str, ...] = ()
@@ -179,7 +179,7 @@ class RealCaptureResult:
 
         Scoped to `beacons_to` deliberately. Selected across every predicate
         instead, this reported a `contacts_rare_destination` finding at 0.983
-        on scenario 3 in place of the C2 beacon at 0.958 — a row labelled "c2
+        on scenario 3 in place of the C2 beacon at 0.958 - a row labelled "c2
         confidence" carrying a number about something else, and no longer
         comparable with the figure the same row published before a third
         analyzer existed. A measure named after one behaviour is computed from
@@ -257,7 +257,7 @@ def _infected(scenario: Scenario, label_sources: set[str]) -> set[str]:
     as the bot's own request does. Read as "every source of a labelled flow is
     infected", scenario 3 has 3,347 infected hosts, a DNS server among them,
     for a capture its authors document as having one bot. The first NetFlow
-    parser hid this by accident — server endpoints are short, short endpoints
+    parser hid this by accident - server endpoints are short, short endpoints
     are padded with an extra tab, and padded rows lost their labels.
 
     So a host counts as infected when the authors document it *and* the labels
@@ -283,7 +283,7 @@ def evaluate(
     receipt = RunReceipt()
     with EnergyMeter() as meter:
         # Handed to the analyzer lazily. Collecting here would materialise the
-        # whole capture — 7.2GB on the 66-hour scenario — before any filtering
+        # whole capture - 7.2GB on the 66-hour scenario - before any filtering
         # had a chance to run.
         scan = scan_labelled_netflow(path).select(_ANALYSIS_COLUMNS)
 
@@ -308,7 +308,7 @@ def evaluate(
         # NetFlow carries no directional byte split, so `_ANALYSIS_COLUMNS`
         # has no `resp_bytes` for the egress analyzer to read. It measures
         # volume, prevalence and novelty and omits the ratio component
-        # entirely — which is the behaviour this corpus is here to exercise,
+        # entirely - which is the behaviour this corpus is here to exercise,
         # not a degradation to work around.
         findings += EgressAnalyzer(EgressConfig(max_findings=cap)).analyze(ctx)
         queue = build_queue(findings)

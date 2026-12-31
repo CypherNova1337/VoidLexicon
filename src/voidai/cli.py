@@ -64,7 +64,7 @@ def _safe(text: str) -> str:
 
     `escape()` alone is not enough. It neutralises rich's markup, which is why
     the evidence chain uses it, but it passes control characters through
-    untouched — and the rows that report a *rejected* line print that line as
+    untouched - and the rows that report a *rejected* line print that line as
     written, so an operator can fix it. Whatever was in the file therefore
     reaches the terminal, and a NUL, a backspace or an ANSI escape sequence can
     blank the screen, hide text, or misrepresent which line was rejected.
@@ -100,7 +100,7 @@ def _render_findings(findings: list[Finding]) -> None:
             _severity_text(finding.severity),
             f"{finding.confidence:.2f}",
             escape(finding.sentence()),
-            escape(", ".join(finding.attack_techniques)) or "—",
+            escape(", ".join(finding.attack_techniques)) or "-",
         )
     console.print()
     console.print(table)
@@ -110,7 +110,7 @@ def _render_evidence(findings: list[Finding]) -> None:
     """Print the chain of custody for each finding.
 
     Every dynamic string here is escaped. Evidence text is derived from log
-    data, and log data contains brackets — an attacker-controlled User-Agent
+    data, and log data contains brackets - an attacker-controlled User-Agent
     or a component list like [regularity=1.00] would otherwise be swallowed by
     the console's markup parser. Silently mangled evidence is worse than no
     evidence, and this is the one display where that is least acceptable.
@@ -136,8 +136,8 @@ def _behaviours_cell(ranked: object) -> str:
     are listed dimmed rather than dropped.
 
     Dropping them was a real defect. Five of eighteen predicates are now
-    non-corroborating, and an incident whose findings are *all* of that kind —
-    a lone rare TLS fingerprint, say — rendered with a priority, a severity and
+    non-corroborating, and an incident whose findings are *all* of that kind - 
+    a lone rare TLS fingerprint, say - rendered with a priority, a severity and
     a blank reason. A queue row that cannot say why it is there is the one
     thing this tool must never print.
     """
@@ -200,7 +200,7 @@ def _render_queue(queue: IncidentQueue, limit: int = 20) -> None:
 
     corroborated = queue.corroborated
     if corroborated:
-        console.print("\n[bold]Corroborated — more than one independent behaviour[/bold]")
+        console.print("\n[bold]Corroborated - more than one independent behaviour[/bold]")
         for ranked in corroborated[:5]:
             console.print(f"\n  [bold]{escape(str(ranked.subject))}[/bold]")
             console.print(f"  [dim]{escape(ranked.rationale)}[/dim]")
@@ -224,7 +224,7 @@ def _render_reasoning(results: list[ReasoningResult]) -> None:
             console.print(f"  {escape(result.report.narrative)}")
         elif result.report.narrative_struck:
             console.print(
-                "  [red]narrative struck[/red] [dim]— named an entity the evidence "
+                "  [red]narrative struck[/red] [dim] - named an entity the evidence "
                 "does not contain[/dim]"
             )
 
@@ -331,12 +331,12 @@ def _detect(
         dns = load_passivedns(path)
     alerts = load_alerts(path)
     # TLS sessions, for the fingerprint half of the tlsdga analyzer. Usually
-    # empty, and empty in two different ways — no ssl.log, or an ssl.log
+    # empty, and empty in two different ways - no ssl.log, or an ssl.log
     # written without the JA3 package. `voidai doctor --telemetry` tells them
     # apart; the analyzer is silent for either.
     ssl = load_ssl(path)
     # Windows process creations, as JSON lines. Empty for every network-only
-    # capture, which is all of them in this project's corpora — and empty here
+    # capture, which is all of them in this project's corpora - and empty here
     # means the two host predicates are silent rather than degraded.
     processes = load_processes(path)
     # Indicators are read from files and never retrieved. Absent by default:
@@ -345,7 +345,7 @@ def _detect(
     # Asset mappings, on the same terms: `*.inv` alongside the telemetry or
     # wherever `--inventory` points, read and never derived. Applying it is
     # `AnalysisContext`'s job rather than this function's, so that `voidai
-    # bench` — which builds its own context and never calls `_detect` — joins
+    # bench` - which builds its own context and never calls `_detect` - joins
     # identically and produces the same content-addressed IDs.
     assets = load_inventory(inventory or path)
     ctx = AnalysisContext(
@@ -477,7 +477,7 @@ def _accuracy_table(title: str, detection: DetectionScore) -> Table:
 
 
 def _bench_real(path: Path, limit: int) -> None:
-    """Score against a labelled real capture — currently the CTU-13 dialect.
+    """Score against a labelled real capture - currently the CTU-13 dialect.
 
     Reported separately from the synthetic benchmark and never averaged with
     it. See docs/benchmarks.md for why pair precision reads near zero here and
@@ -504,13 +504,13 @@ def _bench_real(path: Path, limit: int) -> None:
     table.add_row(
         "infected host",
         (
-            f"[green]detected[/green] — {', '.join(sorted(result.flagged_infected_hosts))}"
+            f"[green]detected[/green] - {', '.join(sorted(result.flagged_infected_hosts))}"
             if result.infected_host_detected
             else "[red]not detected[/red]"
         ),
     )
     # Named after the beaconing channel, so computed from beaconing findings
-    # alone — see `RealCaptureResult.c2_beaconing_confidence` for what
+    # alone - see `RealCaptureResult.c2_beaconing_confidence` for what
     # selecting across every predicate reported instead.
     c2 = result.c2_beaconing_confidence
     if c2 is not None:
@@ -595,7 +595,7 @@ def bench(
     result = run_benchmark(seed=seed, hours=hours)
 
     console.print()
-    console.print(_accuracy_table("Detection accuracy — beaconing", result.detection))
+    console.print(_accuracy_table("Detection accuracy - beaconing", result.detection))
     _render_findings(result.findings)
     _render_receipt(result.receipt)
 
@@ -606,7 +606,7 @@ def bench(
     egress = run_egress_benchmark(seed=seed, hours=hours)
 
     console.print()
-    console.print(_accuracy_table("Detection accuracy — volume and egress", egress.detection))
+    console.print(_accuracy_table("Detection accuracy - volume and egress", egress.detection))
     _render_findings(egress.findings)
     _render_receipt(egress.receipt)
 
@@ -617,11 +617,11 @@ def bench(
     console.print(f"\n[dim]Generating {hours:g}h domain-generation corpus (seed {seed})…[/dim]")
     dga = run_dga_benchmark(seed=seed, hours=hours)
     console.print()
-    console.print(_accuracy_table("Detection accuracy — domain generation", dga.detection))
+    console.print(_accuracy_table("Detection accuracy - domain generation", dga.detection))
     _render_findings(dga.findings)
     console.print(
         "[dim]Scored per family, not per domain. Recall is 3 of 4 because a "
-        "dictionary-concatenation family is planted and is a known miss — see "
+        "dictionary-concatenation family is planted and is a known miss - see "
         "analyzers/ngrams.py. Specificity against real traffic is measured "
         "separately, on tests/data/real.passivedns.[/dim]"
     )
@@ -630,7 +630,7 @@ def bench(
     console.print(f"\n[dim]Generating TLS fingerprint corpus (seed {seed})…[/dim]")
     tls = run_tls_benchmark(seed=seed)
     console.print()
-    console.print(_accuracy_table("Detection accuracy — TLS fingerprints", tls.detection))
+    console.print(_accuracy_table("Detection accuracy - TLS fingerprints", tls.detection))
     _render_findings(tls.findings)
     console.print(
         "[dim]Synthetic on both sides: no openly-licensed ssl.log corpus carrying "
@@ -639,21 +639,21 @@ def bench(
     _render_receipt(tls.receipt)
 
     # A fifth corpus, and the one whose accuracy figure means the least on its
-    # own. The host analyzer's real result is a *refusal* — on the only
+    # own. The host analyzer's real result is a *refusal* - on the only
     # openly-licensed corpus available it declines to score at all, because
     # four hosts is not an estate. See `docs/benchmarks.md` section 11 and
     # `tests/test_host.py::TestTheGate`.
     console.print(f"\n[dim]Generating {hours:g}h host telemetry corpus (seed {seed})…[/dim]")
     host = run_host_benchmark(seed=seed, hours=hours)
     console.print()
-    console.print(_accuracy_table("Detection accuracy — host and endpoint", host.detection))
+    console.print(_accuracy_table("Detection accuracy - host and endpoint", host.detection))
     _render_findings(host.findings)
     console.print(
         "[dim]Synthetic sensitivity, and the one false positive is planted: a "
         "legitimate installer in a user's Downloads folder, run once. It is "
         "indistinguishable from a dropped payload by everything measured here, "
         "so it is counted rather than tuned away. Real telemetry contributes a "
-        "gate result and no detection rate — the largest openly-licensed corpus "
+        "gate result and no detection rate - the largest openly-licensed corpus "
         "is four hosts, and the analyzer correctly declines to score it.[/dim]"
     )
     _render_receipt(host.receipt)
@@ -692,7 +692,7 @@ def hunt(
     """Turn ranked incidents into queries you can run in a SIEM.
 
     VoidLexicon sees one sensor's window; the SIEM holds the estate's history. So
-    the generated queries do not re-find the traffic that produced a finding —
+    the generated queries do not re-find the traffic that produced a finding - 
     you already have that. They pivot on the *indicator* and exclude the host
     already known, which makes every row they return new information.
 
@@ -738,7 +738,7 @@ def hunt(
                 # built from log-derived values; soft_wrap=True because
                 # wrapping a YAML rule at terminal width breaks its
                 # indentation, and a hunt an analyst cannot paste is worse
-                # than no hunt — it looks correct and does not run.
+                # than no hunt - it looks correct and does not run.
                 console.print()
                 console.print(query.query, markup=False, highlight=False, soft_wrap=True)
             else:
@@ -752,7 +752,7 @@ def hunt(
     elif not any(queries_for_incident(r.incident) for r in queue.incidents[:top]):
         console.print(
             "\n[yellow]No hunts generated.[/yellow] The top-ranked incidents carry no "
-            "pivotable indicator — nothing a SIEM has a field for.\n"
+            "pivotable indicator - nothing a SIEM has a field for.\n"
         )
 
     console.print(
@@ -786,7 +786,7 @@ def lexicon() -> None:
         off the terminal.
         """
         if types is None:
-            return "—"
+            return "-"
         if set(types) == set(EntityType):
             return "any"
         return "|".join(sorted(t.value for t in types))
@@ -795,7 +795,7 @@ def lexicon() -> None:
         table.add_row(
             predicate.value,
             render_types(spec.subject_types),
-            "—" if spec.is_unary() else render_types(spec.object_types),
+            "-" if spec.is_unary() else render_types(spec.object_types),
             _severity_text(spec.default_severity),
             escape(spec.description),
         )
@@ -820,8 +820,8 @@ def demo(
 ) -> None:
     """Generate a complete capture and run the full pipeline over it.
 
-    Real files in real sensor formats — Zeek conn, dns and ssl logs,
-    passivedns, Suricata EVE, Sysmon process events and an asset inventory —
+    Real files in real sensor formats - Zeek conn, dns and ssl logs,
+    passivedns, Suricata EVE, Sysmon process events and an asset inventory - 
     so the production parsers are exercised rather than bypassed. One machine
     beacons, sweeps a port, tunnels over DNS, resolves generated domains, runs
     a TLS client and a binary nothing else runs, and launches shells from an
@@ -873,7 +873,7 @@ def _inventory_row(table: Table, inventory: Path | None, telemetry: Path | None)
     if inventory is None:
         table.add_row(
             "inventory",
-            f"[dim]none given — pass --inventory to check {INVENTORY_SUFFIX} files[/dim]",
+            f"[dim]none given - pass --inventory to check {INVENTORY_SUFFIX} files[/dim]",
         )
         return
 
@@ -885,7 +885,7 @@ def _inventory_row(table: Table, inventory: Path | None, telemetry: Path | None)
     if assets.is_empty():
         table.add_row(
             "inventory",
-            f"[yellow]no mappings[/yellow] — "
+            f"[yellow]no mappings[/yellow] - "
             f"{len(assets.registers)} {INVENTORY_SUFFIX} file(s) read",
         )
         _inventory_rejects(table, assets)
@@ -941,7 +941,7 @@ def _inventory_rejects(table: Table, assets: Inventory) -> None:
     table.add_row(
         "",
         f"[yellow]{len(assets.rejected)} line(s) rejected[/yellow] "
-        f"[dim]— first at {_safe(path)}:{number}: {_safe(text)}[/dim]",
+        f"[dim] - first at {_safe(path)}:{number}: {_safe(text)}[/dim]",
     )
 
 
@@ -955,7 +955,7 @@ def _intel_row(table: Table, intel: Path | None) -> None:
     different fix.
     """
     if intel is None:
-        table.add_row("intel", f"[dim]none given — pass --intel to check {IOC_SUFFIX} files[/dim]")
+        table.add_row("intel", f"[dim]none given - pass --intel to check {IOC_SUFFIX} files[/dim]")
         return
 
     if not intel.exists():
@@ -966,14 +966,14 @@ def _intel_row(table: Table, intel: Path | None) -> None:
     if indicators.is_empty():
         table.add_row(
             "intel",
-            f"[yellow]no indicators[/yellow] — {len(indicators.feeds)} {IOC_SUFFIX} file(s) read",
+            f"[yellow]no indicators[/yellow] - {len(indicators.feeds)} {IOC_SUFFIX} file(s) read",
         )
     else:
         counts = ", ".join(f"{count} {kind}" for kind, count in indicators.counts().items() if count)
         table.add_row(
             "intel",
             f"[green]{len(indicators)} indicator(s)[/green] from "
-            f"{len(indicators.feeds)} feed(s) — {escape(counts)}",
+            f"{len(indicators.feeds)} feed(s) - {escape(counts)}",
         )
 
     unprovenanced = [feed.name for feed in indicators.feeds if not feed.provenanced]
@@ -982,7 +982,7 @@ def _intel_row(table: Table, intel: Path | None) -> None:
             "",
             "[dim]no declared confidence: "
             + escape(", ".join(sorted(unprovenanced)[:4]))
-            + " — matches score low by design[/dim]",
+            + " - matches score low by design[/dim]",
         )
 
     inert = indicators.counts()["url"] + indicators.counts()["file_hash"]
@@ -997,7 +997,7 @@ def _intel_row(table: Table, intel: Path | None) -> None:
         first = indicators.rejected[0]
         table.add_row(
             "",
-            f"[yellow]{len(indicators.rejected)} line(s) rejected[/yellow] — "
+            f"[yellow]{len(indicators.rejected)} line(s) rejected[/yellow] - "
             f"e.g. {_safe(Path(first[0]).name)}:{first[1]} {_safe(first[2][:40])}",
         )
 
@@ -1008,12 +1008,12 @@ def _tls_row(table: Table, telemetry: Path | None) -> None:
     Written for the known failure: `ja3` is
     produced by a Zeek *package*, not by the core script, so a sensor without
     it writes an `ssl.log` with every column except the one that matters. From
-    outside, that is indistinguishable from having no TLS telemetry at all —
+    outside, that is indistinguishable from having no TLS telemetry at all - 
     and the two have completely different fixes. One needs a sensor
     configuration change; the other needs a sensor.
     """
     if telemetry is None:
-        table.add_row("tls", "[dim]none given — pass --telemetry to check an ssl.log[/dim]")
+        table.add_row("tls", "[dim]none given - pass --telemetry to check an ssl.log[/dim]")
         return
 
     if not telemetry.exists():
@@ -1022,7 +1022,7 @@ def _tls_row(table: Table, telemetry: Path | None) -> None:
 
     sessions = load_ssl(telemetry)
     if sessions.is_empty():
-        table.add_row("tls", "[dim]no ssl.log found — TLS fingerprinting inactive[/dim]")
+        table.add_row("tls", "[dim]no ssl.log found - TLS fingerprinting inactive[/dim]")
         return
 
     fingerprints = sessions["ja3"].drop_nulls()
@@ -1030,7 +1030,7 @@ def _tls_row(table: Table, telemetry: Path | None) -> None:
     if fingerprints.is_empty():
         table.add_row(
             "tls",
-            f"[yellow]{sessions.height} session(s), no JA3[/yellow] — "
+            f"[yellow]{sessions.height} session(s), no JA3[/yellow] - "
             "load the JA3 Zeek package",
         )
         table.add_row(
@@ -1043,7 +1043,7 @@ def _tls_row(table: Table, telemetry: Path | None) -> None:
     hosts = sessions["src_ip"].drop_nulls().n_unique()
     table.add_row(
         "tls",
-        f"[green]{sessions.height} session(s)[/green] — "
+        f"[green]{sessions.height} session(s)[/green] - "
         f"{fingerprints.n_unique()} distinct JA3 across {hosts} host(s)",
     )
     if hosts < TlsDgaConfig().min_estate_hosts:
@@ -1066,11 +1066,11 @@ def _host_row(table: Table, telemetry: Path | None) -> None:
     The middle one is the trap this cluster exists around. Every "rare
     process" signal degenerates on a small estate, where everything is rare
     exactly once, so the analyzer declines rather than emitting a perfect
-    rarity score for every binary ever run — and an operator who cannot see
+    rarity score for every binary ever run - and an operator who cannot see
     that is being told "clean" when they are being told "not measured".
     """
     if telemetry is None:
-        table.add_row("host", "[dim]none given — pass --telemetry to check a Sysmon log[/dim]")
+        table.add_row("host", "[dim]none given - pass --telemetry to check a Sysmon log[/dim]")
         return
 
     if not telemetry.exists():
@@ -1079,7 +1079,7 @@ def _host_row(table: Table, telemetry: Path | None) -> None:
 
     events = load_processes(telemetry)
     if events.is_empty():
-        table.add_row("host", "[dim]no Sysmon JSON lines found — host analysis inactive[/dim]")
+        table.add_row("host", "[dim]no Sysmon JSON lines found - host analysis inactive[/dim]")
         return
 
     baseline = estate_baseline(host_summary(events))
@@ -1138,9 +1138,9 @@ def doctor(
     measured = not isinstance(source, EstimatedSource)
     table.add_row(
         "energy",
-        f"[green]measured[/green] — {escape(source.method)}"
+        f"[green]measured[/green] - {escape(source.method)}"
         if measured
-        else f"[yellow]estimated[/yellow] — {escape(source.method)}",
+        else f"[yellow]estimated[/yellow] - {escape(source.method)}",
     )
     if not measured:
         table.add_row(
@@ -1157,7 +1157,7 @@ def doctor(
 
         table.add_row("llama-cpp", f"[green]installed[/green] ({llama_cpp.__version__})")
     except ImportError:
-        table.add_row("llama-cpp", "[yellow]absent[/yellow] — narrative layer disabled")
+        table.add_row("llama-cpp", "[yellow]absent[/yellow] - narrative layer disabled")
 
     if model is not None:
         size = model.stat().st_size / 1e9 if model.is_file() else 0.0
@@ -1168,10 +1168,10 @@ def doctor(
             else f"[red]not found:[/red] {escape(str(model))}",
         )
     else:
-        table.add_row("model", "[dim]none given — pass --model to check one[/dim]")
+        table.add_row("model", "[dim]none given - pass --model to check one[/dim]")
 
     # Fall back to the telemetry directory when no explicit path was given,
-    # because `_detect` does exactly that — `load_indicators(intel or path)`.
+    # because `_detect` does exactly that - `load_indicators(intel or path)`.
     # Without this, `doctor --telemetry <dir>` reported "none given" for a
     # directory whose `.inv` file `run` was about to load and apply, which is
     # a diagnostic command lying about the system it is diagnosing.

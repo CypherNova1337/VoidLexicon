@@ -36,7 +36,7 @@ def _drop_unfinished_sentence(narrative: str) -> str:
     """Remove the fragment a narrative is left with when it hits its length bound.
 
     The grammar stops the model at `NARRATIVE_CHAR_LIMIT` characters wherever it
-    happens to be, which is usually mid-word — "part of a larger, pre". That
+    happens to be, which is usually mid-word - "part of a larger, pre". That
     fragment says nothing and reads as a defect, so it is cut back to the last
     complete sentence. Applied only to a narrative that reached the bound: one
     that ended on its own is left exactly as written, full stop or not.

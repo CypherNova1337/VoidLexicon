@@ -3,7 +3,7 @@
 The separation these assert is the one measured on CTU-13: a spam bot reaching
 1,573 mail servers at 3.3 flows each must score high, while a user reaching
 1,486 web servers at 51.8 flows each must not. Breadth alone cannot tell them
-apart — revisiting can.
+apart - revisiting can.
 """
 
 from __future__ import annotations

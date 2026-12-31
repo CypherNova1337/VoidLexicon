@@ -1,7 +1,7 @@
 """The claim verifier: the last gate before an analyst sees a sentence.
 
 A grammar can force the model to emit well-formed citations. It cannot force
-it to emit *true* ones. Small models cite confidently and wrongly — a
+it to emit *true* ones. Small models cite confidently and wrongly - a
 plausible-looking `fnd_` id that was never in the brief, or a real id attached
 to a claim it does not support. That is the failure mode this module exists
 to catch.
@@ -12,15 +12,15 @@ reach the report.
 
 Three checks, in order of how often they fire on real output:
 
-  **Resolution** — every cited ID must appear in the brief the model was
+  **Resolution** - every cited ID must appear in the brief the model was
   shown. Not merely "exist somewhere": a model must not cite a finding from a
   different incident it happened to see earlier in the run.
 
-  **Attribution** — a claim citing nothing is struck. The prompt asks for a
+  **Attribution** - a claim citing nothing is struck. The prompt asks for a
   citation on every claim, and a model that ignores that has produced prose,
   not a finding.
 
-  **Fabrication** — claims naming addresses, hostnames or ports absent from
+  **Fabrication** - claims naming addresses, hostnames or ports absent from
   the cited findings are struck. This is the check that catches the most
   dangerous output, because an invented IP address in an incident report reads
   exactly like a real one.
@@ -174,7 +174,7 @@ def verify(
         report.claims.append(claim)
 
     # The narrative is prose rather than a finding, so it is not required to
-    # carry citations — but it must not name entities the incident never
+    # carry citations - but it must not name entities the incident never
     # observed, which is the one way a summary can mislead outright.
     all_addresses, all_ports = _grounded_vocabulary(findings)
     narrative_addresses, narrative_ports = _entities_in(narrative)

@@ -30,7 +30,7 @@ PATIENT_ZERO = "10.0.1.14"
 #: The same machine, as the endpoint agent names it. Sysmon records a computer
 #: name and no address; the capture ships one line of asset inventory to say
 #: that these are one machine, and the queue carries one row for it as a
-#: result — see `docs/benchmarks.md` section 11½.
+#: result - see `docs/benchmarks.md` section 11½.
 PATIENT_ZERO_HOST = "FINANCE-WS04"
 
 
@@ -75,7 +75,7 @@ class TestDemoCapture:
         } <= names
 
     def test_the_shipped_inventory_is_one_dated_mapping(self, capture: Path) -> None:
-        """One line, and dated. A partial inventory is the honest demo — the
+        """One line, and dated. A partial inventory is the honest demo - the
         coverage figure it produces is under 1% and that is the point."""
         inventory = load_inventory(capture)
         assert len(inventory) == 1
@@ -229,7 +229,7 @@ class TestTheCommandItself:
     way to test detection and the wrong way to notice that `voidai demo` no
     longer starts. It did not, for the length of one commit: `demo` invokes
     `run` as a Python function, `run` is a typer command, and an argument left
-    out of that call arrives as an `OptionInfo` rather than as its default —
+    out of that call arrives as an `OptionInfo` rather than as its default - 
     so adding one option to `run` broke a different command entirely, with a
     type error naming neither of them.
     """
@@ -292,7 +292,7 @@ class TestTheCommandItself:
 
         The cell was built only from corroborating predicates. Five of the
         eighteen predicates no longer corroborate, so an incident whose
-        findings are all of that kind — a lone rare TLS fingerprint — rendered
+        findings are all of that kind - a lone rare TLS fingerprint - rendered
         with a severity, a priority and no stated reason. An analyst cannot
         triage a row that will not say why it is there.
         """
@@ -385,7 +385,7 @@ class TestTheCommandItself:
 
 class TestDoctorTellsTheTruth:
     """A diagnostic that disagrees with the command it diagnoses is worse
-    than no diagnostic — the operator acts on it and is wrong.
+    than no diagnostic - the operator acts on it and is wrong.
     """
 
     def test_doctor_reports_the_inventory_run_will_actually_apply(
@@ -446,7 +446,7 @@ class TestDoctorTellsTheTruth:
         """Stripping must remove the weapon, not the message.
 
         A row that reports "1 line rejected" and shows nothing of the line is
-        as useless as no row at all — the operator still cannot find it. Tested
+        as useless as no row at all - the operator still cannot find it. Tested
         on the function rather than through the CLI, because at an 80-column
         terminal the table truncates the line for reasons that have nothing to
         do with sanitising it.
@@ -472,7 +472,7 @@ class TestDoctorTellsTheTruth:
         actionable only if exact: the install hint names the `.[llm]` extra,
         and the 'not found' message names the `--model` path to compare
         against what was meant. Rendered as markup, `[llm]` is consumed as a
-        tag — leaving `pip install -e '.'`, which installs nothing missing —
+        tag - leaving `pip install -e '.'`, which installs nothing missing - 
         and the path displayed is not the path passed.
 
         Asserted against whichever reason this environment actually produces,

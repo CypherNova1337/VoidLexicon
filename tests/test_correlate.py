@@ -35,7 +35,7 @@ T0 = datetime(2025, 6, 15, 12, 0, 0, tzinfo=timezone.utc)
 def _evidence(kind: str = "interval_regularity", source: str = "conn.log") -> Evidence:
     # The locator is derived with a *stable* digest rather than `hash()`,
     # which Python salts per process. Finding ids are content-addressed, so a
-    # salted locator gives one fixture a different id in every run — and any
+    # salted locator gives one fixture a different id in every run - and any
     # test about reproducible ids then only ever compares a run with itself.
     digest = hashlib.sha256(kind.encode()).hexdigest()[:8]
     return Evidence(
@@ -131,8 +131,8 @@ class TestCorroboration:
     def test_two_behaviours_outrank_one_stronger_one(self) -> None:
         """The CTU-13 result in miniature.
 
-        The compromised host beacons at 0.75 — weaker than the 0.99 monitoring
-        agent it was buried under — but it also sweeps port 25.
+        The compromised host beacons at 0.75 - weaker than the 0.99 monitoring
+        agent it was buried under - but it also sweeps port 25.
         """
         queue = build_queue(
             [
@@ -379,7 +379,7 @@ class TestTemporalOrdering:
 
         Written as a two-behaviour incident on purpose. The three-behaviour
         version of this test passes with the guard deleted, because no
-        *adjacent* pair in it happens to share a pivot — an assertion that
+        *adjacent* pair in it happens to share a pivot - an assertion that
         holds for a reason other than the one it names guards nothing.
         """
         ranked = correlate(
@@ -494,7 +494,7 @@ class TestTemporalOrdering:
         confidence, so sorting the derived block that way scrambled the chain
         and left the order recoverable only from the payloads. Caught by the
         test above failing under two of six hash seeds and passing under the
-        rest — the arrangement had fallen through to the finding id.
+        rest - the arrangement had fallen through to the finding id.
         """
         # Confidences chosen so the two chain orders disagree. The edges
         # inherit min(0.7, 0.9) = 0.7 and min(0.9, 0.8) = 0.8, so sorting the
@@ -538,7 +538,7 @@ class TestUnaryAttachment:
 
     `matches_threat_intel` is unary and its subject is the indicator, so
     grouping by subject alone files it under the address. A host that beacons
-    *and* touches a known-bad address then reads as two incidents — the
+    *and* touches a known-bad address then reads as two incidents - the
     conjunction the ranking exists to surface.
     """
 
@@ -554,7 +554,7 @@ class TestUnaryAttachment:
     def test_the_proposition_is_not_rewritten(self) -> None:
         """The finding moves; the sentence does not.
 
-        Re-subjecting it to the host would make it false — a host does not
+        Re-subjecting it to the host would make it false - a host does not
         appear in a feed.
         """
         queue = build_queue(
@@ -601,7 +601,7 @@ class TestUnaryAttachment:
 
         A group is dropped only when nothing anchors it. Here the address is
         both an indicator and a host doing something in this estate, so its
-        incident survives — and keeps the hit, which is a fact about it.
+        incident survives - and keeps the hit, which is a fact about it.
         """
         queue = build_queue(
             [
@@ -628,11 +628,11 @@ class TestUnaryAttachment:
         )
         ranked = queue.incidents[0]
         assert ranked.subject.value == "10.0.0.5"
-        assert ranked.incident.title == "Beacons To — 10.0.0.5"
+        assert ranked.incident.title == "Beacons To - 10.0.0.5"
         assert queue.rank_of("10.0.0.5") == 1
 
     def test_a_hit_does_not_corroborate(self) -> None:
-        """Not a second thing the host did — better information about the first.
+        """Not a second thing the host did - better information about the first.
 
         The multiplier counts independent behaviours of a host. An intel match
         is complete evidence of exactly what it claims, so this is not rule 6;
@@ -656,7 +656,7 @@ class TestUnaryAttachment:
 
         A stale or over-broad feed matching every destination in the estate
         would, if it corroborated, multiply the priority of every host that
-        touched anything in it — turning one bad file into a queue of
+        touched anything in it - turning one bad file into a queue of
         corroborated incidents.
         """
         findings: list[Finding] = []

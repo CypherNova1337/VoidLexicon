@@ -19,7 +19,7 @@ length:
     random hexadecimal        entropy ratio  0.807 mean
 
 Three percentage points of separation, and *inverted* on hex-encoded families
-— an entropy component would score a hex DGA as more natural than
+- an entropy component would score a hex DGA as more natural than
 `googleapis`. So this module exists, and the DGA analyzer does not use entropy
 at all. `docs/benchmarks.md` §9 has the account.
 
@@ -27,7 +27,7 @@ at all. `docs/benchmarks.md` §9 has the account.
 
 A bigram log-likelihood over the embedded `WORDS` list below: ordinary English
 vocabulary, no brand names, no domain labels. The counts are computed once at
-import — cheap, deterministic, and no file to ship or fetch.
+import - cheap, deterministic, and no file to ship or fetch.
 
 **The word list is the datum; the table is derived from it.** That ordering is
 deliberate. Writing down 1,369 bigram probabilities directly would mean
@@ -44,7 +44,7 @@ to it would turn a measurement into a tautology.
 ## What it cannot do
 
 **A dictionary DGA defeats it, by construction.** Families that concatenate
-words from a list — `suppobox` and its relatives — produce names this model
+words from a list - `suppobox` and its relatives - produce names this model
 scores as *more* English than English, because they are. Measured: 200
 synthetic two-word concatenations score a median 0.065 against a real-label
 median of 0.145. Catching those needs a word-boundary model, which is a
@@ -53,7 +53,7 @@ different piece of work and is not attempted here.
 **The model is English.** A German or Turkish second-level label will read as
 improbable and can false positive. The `nxdomain_rate` component is what
 carries a family in that case, and on telemetry without `rcode` there is
-nothing to carry it — which is one of the two reasons specificity is reported
+nothing to carry it - which is one of the two reasons specificity is reported
 separately for the two telemetry shapes.
 """
 
@@ -63,7 +63,7 @@ import math
 from functools import lru_cache
 
 #: Ordinary English vocabulary. Brand names and domain labels are excluded on
-#: purpose — see the module docstring. Order is irrelevant; only the bigram
+#: purpose - see the module docstring. Order is irrelevant; only the bigram
 #: counts derived from it are used.
 WORDS: tuple[str, ...] = (
     "about", "above", "accept", "access", "account", "across", "action", "active", "add",
@@ -197,7 +197,7 @@ WORDS: tuple[str, ...] = (
 
 #: Characters a DNS label may contain. Sets the size of the bigram space, and
 #: therefore how much probability mass smoothing hands to pairs the word list
-#: never produced — which is every pair involving a digit or a hyphen.
+#: never produced - which is every pair involving a digit or a hyphen.
 ALPHABET = "abcdefghijklmnopqrstuvwxyz0123456789-"
 
 #: Add-alpha smoothing. Every one of the 1,369 possible pairs gets this much
@@ -214,7 +214,7 @@ def _build() -> tuple[dict[str, float], float, float, float]:
     Returns `(probabilities, floor, natural, improbable)`:
 
       `floor`      probability of a pair the word list never produced
-      `natural`    mean surprise of text drawn from this model — the value a
+      `natural`    mean surprise of text drawn from this model - the value a
                    name made of ordinary English pairs earns
       `improbable` surprise of a name every pair of which is unseen
 
@@ -248,7 +248,7 @@ _PROBABILITIES, _FLOOR, NATURAL_SURPRISE, IMPROBABLE_SURPRISE = _build()
 def mean_surprise(label: str) -> float | None:
     """Mean bits of surprise per character pair, under the English model.
 
-    `None` for a label with no pairs at all — a single character. That is
+    `None` for a label with no pairs at all - a single character. That is
     unmeasurable rather than unsurprising, and the caller must drop the
     component rather than score it.
     """
@@ -260,7 +260,7 @@ def mean_surprise(label: str) -> float | None:
 
 #: One entry per distinct label, not per record. An estate resolves the same
 #: few thousand registered domains from hundreds of hosts, and the analyzer
-#: scores every (host, domain) pair — so without this the model is recomputed
+#: scores every (host, domain) pair - so without this the model is recomputed
 #: for `google` once per host that visited it. Measured on a 1.1M-record,
 #: 9,800-host frame: 332,700 scored labels over roughly a thousand distinct
 #: ones. Bounded so memory stays flat on a capture whose names really are all
