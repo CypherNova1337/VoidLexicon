@@ -2,7 +2,7 @@
 
 VoidLexicon reads threat intelligence from files an operator has placed on disk. It
 does not fetch feeds, resolve names, or open a socket for any purpose at
-runtime — the test suite severs sockets and asserts the pipeline still
+runtime, the test suite severs sockets and asserts the pipeline still
 completes. If an indicator is to be matched, a file containing it has to be on
 the machine already.
 
@@ -15,7 +15,7 @@ That constraint is the reason this format exists rather than a MISP client.
 Anywhere `voidai run` can see them:
 
 ```bash
-# Alongside the telemetry — anything ending .ioc, at any depth
+# Alongside the telemetry, anything ending .ioc, at any depth
 voidai run /captures/2018-04-04/
 
 # Or kept separately and pointed at
@@ -66,14 +66,14 @@ during an incident. Every feed vendor can already export to it.
 ### The header
 
 `# key: value` lines **before the first indicator** configure the feed. After
-that point a `#` line is an ordinary comment — so an operator annotating a
+that point a `#` line is an ordinary comment - so an operator annotating a
 block halfway down a file cannot silently restate the provenance of
 everything above it.
 
 | Key | Meaning |
 |---|---|
 | `name` | Feed name, as it appears in findings. Defaults to the filename. |
-| `confidence` | What the feed claims to know, `0.0`–`1.0` or `85%`. |
+| `confidence` | What the feed claims to know, `0.0`-`1.0` or `85%`. |
 | `updated` | When the feed was last refreshed. Fallback age for undated entries. |
 | `reference` | Where the intelligence came from. Recorded, never fetched. |
 | `tlp` | Handling marking, carried into the evidence payload. |
@@ -81,7 +81,7 @@ everything above it.
 Anything else in the header is kept verbatim and carried through rather than
 discarded.
 
-A `confidence` outside `0.0`–`1.0` is **refused, not clamped**. A feed
+A `confidence` outside `0.0`-`1.0` is **refused, not clamped**. A feed
 claiming `4.2` has told us its scale is not ours, and inventing a reading of
 it would manufacture exactly the provenance this format exists to preserve.
 The feed is treated as unprovenanced instead.
@@ -98,7 +98,7 @@ The value, then optional `key=value` attributes:
 
 Dates are read as `YYYY-MM-DD`, `YYYY/MM/DD`, `DD/MM/YYYY`, or either with a
 time appended. A date that cannot be read is an **unknown** date, not a
-guessed one — see below, because unknown and old are treated differently.
+guessed one, see below, because unknown and old are treated differently.
 
 Unrecognised attributes are kept rather than dropped, so a field this parser
 did not anticipate still reaches the evidence payload.
@@ -113,8 +113,8 @@ norm once a feed has been exported by hand:
 | `ip` | An IPv4 or IPv6 address | Connection and alert addresses, and DNS answers |
 | `cidr` | An address with a prefix, e.g. `185.220.101.0/24` | The same, by containment |
 | `domain` | Two or more hostname labels | DNS query names, and every name beneath it |
-| `file_hash` | 32, 40, 64 or 128 hex characters | *Nothing yet — see below* |
-| `url` | A scheme, or a host with a path | *Nothing yet — see below* |
+| `file_hash` | 32, 40, 64 or 128 hex characters | *Nothing yet - see below* |
+| `url` | A scheme, or a host with a path | *Nothing yet, see below* |
 
 A line that is not a plausible indicator of any kind is skipped, counted, and
 reported by `voidai doctor` with the line as written. One fat-fingered entry
@@ -129,7 +129,7 @@ match every name beneath a whole TLD on the parent walk, so it is rejected.
 
 Not by a weighted geometric mean. Every other analyzer in VoidLexicon measures
 something and combines the measurements; this one performs a **join**, and a
-list membership is binary — the value is in the file or it is not.
+list membership is binary - the value is in the file or it is not.
 
 So the confidence comes from properties of the *feed*, and from nothing else:
 
@@ -146,13 +146,13 @@ observed traffic enters the score, and a test fails if that stops being true.
 | Situation | Result |
 |---|---|
 | Feed declares a confidence | That value is the base |
-| Feed declares none | Base is `0.25` — low, and below the MEDIUM threshold |
+| Feed declares none | Base is `0.25`, low, and below the MEDIUM threshold |
 | Indicator has a date | Base decays on a 180-day half-life |
 | Indicator has no date | Confidence is **capped** at `0.35`, not decayed |
 
 The cap in the last row is the point. A missing date is an *unknown* age, and
 substituting zero would score an undated indicator **higher** than a dated one
-a month old — rewarding the feed that recorded less. A cap says the claim
+a month old, rewarding the feed that recorded less. A cap says the claim
 cannot be made strongly, which is what was actually established.
 
 ### Age is measured against the capture, not the clock
@@ -166,7 +166,7 @@ evidence ID every day and last week's citations would resolve to nothing.
 ### Stale intel is worse than none
 
 An indicator from 2019 firing on a residential address reassigned three years
-ago is a false positive with a citation attached — and a citation is the thing
+ago is a false positive with a citation attached, and a citation is the thing
 an analyst is least likely to re-check. Two mechanisms drop those:
 
 - Nothing older than **730 days** is reported, whatever it declares.
@@ -185,7 +185,7 @@ is the same rule `alerts.py` applies to a signature firing.
 
 ## Loaded but inert
 
-URL and file-hash indicators parse, index, and count — and nothing in this
+URL and file-hash indicators parse, index, and count - and nothing in this
 repository can match them yet. There is no HTTP log parser and no process
 telemetry until the host and inventory work landed.
 

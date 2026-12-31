@@ -2,8 +2,8 @@
 
 A mid-sized sensor emits tens of thousands of alerts a day, and an analyst can
 read a few dozen. Every deployed IDS is therefore already an alert-suppression
-problem wearing a detection badge, and the usual response — tune the ruleset,
-raise the severity floor — trades recall for silence.
+problem wearing a detection badge, and the usual response - tune the ruleset,
+raise the severity floor - trades recall for silence.
 
 This analyzer does something narrower and, in this architecture, more useful.
 It does not try to decide which alerts are true. It reduces the flood to the
@@ -11,8 +11,8 @@ few worth *correlating*, and hands them to `voidai.correlate` as one more
 opinion about a host.
 
 That framing is why `TRIGGERED_SIGNATURE` carries a default severity of INFO
-in the Lexicon. A signature firing is weak evidence on its own — most fire on
-benign traffic — but a host that trips a rare high-severity rule *and* beacons
+in the Lexicon. A signature firing is weak evidence on its own - most fire on
+benign traffic - but a host that trips a rare high-severity rule *and* beacons
 *and* sweeps a port is not ambiguous. The value of an alert here is almost
 entirely as corroboration.
 
@@ -190,7 +190,7 @@ def score_alert_cluster(
         return None
 
     # A rule tripped across the estate describes the environment. Reuse the
-    # same prevalence curve the beaconing analyzer applies to destinations —
+    # same prevalence curve the beaconing analyzer applies to destinations - 
     # it is the same question about a different noun.
     rarity = destination_rarity(hosts_with_signature)
     if hosts_with_signature >= config.environmental_host_count:

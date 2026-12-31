@@ -2,7 +2,7 @@
 
 Threat intelligence enters VoidLexicon exactly one way: as files an operator has
 already placed on disk. Nothing here retrieves a feed, resolves a name, or
-opens a socket. That is not a limitation waiting to be lifted — it is the same
+opens a socket. That is not a limitation waiting to be lifted - it is the same
 commitment as the rest of the runtime, and the test suite severs sockets and
 asserts the pipeline still completes.
 
@@ -28,7 +28,7 @@ that point a `#` line is a comment, so an operator annotating a block halfway
 down a file cannot silently redefine the provenance of everything above it.
 
 Per-indicator attributes follow the value as `key=value` tokens. Three are
-read — `added`, `confidence`, `note` — and anything else is retained verbatim
+read - `added`, `confidence`, `note` - and anything else is retained verbatim
 in `attributes`, so a field this parser did not anticipate survives into the
 evidence payload instead of being dropped.
 
@@ -36,11 +36,11 @@ evidence payload instead of being dropped.
 
 *Stale intel is worse than none.* An indicator from 2019
 firing on a residential address reassigned three years ago is a false positive
-with a confident citation attached — and a citation is the thing an analyst is
+with a confident citation attached - and a citation is the thing an analyst is
 least likely to re-check.
 
-So the two fields that decide what a match is worth — how much the feed claims
-to know, and when the indicator was recorded — are parsed, carried on every
+So the two fields that decide what a match is worth - how much the feed claims
+to know, and when the indicator was recorded - are parsed, carried on every
 `Indicator`, and consumed by `voidai.analyzers.intel`. A file declaring
 neither is still loaded and still matched; what it cannot do is produce a
 confident finding. An indicator with no provenance gets low confidence, not a
@@ -107,7 +107,7 @@ def parse_date(text: str) -> date | None:
 
     Returns `None` rather than raising, and rather than guessing. A date this
     parser cannot read is an *unknown* date, and the analyzer treats unknown
-    and old differently — see `voidai.analyzers.intel`.
+    and old differently - see `voidai.analyzers.intel`.
     """
     cleaned = text.strip()
     if not cleaned:
@@ -164,7 +164,7 @@ def classify(value: str) -> IndicatorKind | None:
             ipaddress.ip_network(text, strict=False)
             return IndicatorKind.CIDR
         except ValueError:
-            # Not a network, but it has a path separator — a URL missing its
+            # Not a network, but it has a path separator - a URL missing its
             # scheme, which is how most feeds write one.
             return IndicatorKind.URL if "." in text.split("/", 1)[0] else None
 
@@ -268,7 +268,7 @@ class IndicatorSet:
     """Indicators from every loaded feed, indexed for lookup.
 
     Lookup is by exact value for addresses, hashes and URLs, and by walking
-    parent domains for names — an indicator for `evil.example` is intended to
+    parent domains for names - an indicator for `evil.example` is intended to
     catch `c2.evil.example`, and every feed in the world is written on that
     assumption. Networks are the one linear scan, and they are matched only
     against the *distinct* addresses a capture actually contains rather than
@@ -318,8 +318,8 @@ class IndicatorSet:
         """Index one indicator, keeping the better-provenanced duplicate.
 
         Two feeds naming the same address is the normal case, not an error.
-        The entry retained is the one that can support the stronger claim —
-        higher declared confidence, then more recently added — so that a
+        The entry retained is the one that can support the stronger claim - 
+        higher declared confidence, then more recently added - so that a
         precise indicator is not shadowed by a bulk list that happened to load
         first.
         """

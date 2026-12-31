@@ -2,7 +2,7 @@
 
 Exfiltration is the one stage of an intrusion that has to move bytes. The
 channel can be TLS, the destination can be a rented VPS or a cloud bucket, and
-the payload is opaque either way — but the volume is not, and neither is the
+the payload is opaque either way - but the volume is not, and neither is the
 direction it travelled in.
 
 Four measurements over each source→destination pair, combined with a weighted
@@ -23,22 +23,22 @@ exfiltration on the first two signals**: high egress ratio, large volume, and
 often a schedule as well. What separates them is that a backup target is
 reached by much of the estate and has been reached since before the capture
 began. `destination_rarity` and `novelty` carry 0.42 of the weight between
-them for that reason, and an average — which would let sheer volume carry a
-detection on its own — would report the nightly backup as a data breach on
+them for that reason, and an average - which would let sheer volume carry a
+detection on its own - would report the nightly backup as a data breach on
 night one.
 
 The accepted cost is the mirror image: a transfer to a popular destination the
 host has used since before the capture opened will not be claimed as
 exfiltration here, however large it is. VoidLexicon sees one sensor's window, and
 inside that window such traffic is the host's normal. That is a limit of the
-observation, and it is stated on the finding rather than papered over — the
+observation, and it is stated on the finding rather than papered over - the
 long-standing destination scores low on novelty, and the score says so.
 
 ## Direction is not always recorded, and absent is not zero
 
 `ingest/netflow.py` records total flow bytes as `orig_bytes`, because a
 NetFlow record carries no directional split. On NetFlow telemetry the egress
-ratio is therefore **unavailable** — not zero, and not 0.5. The component is
+ratio is therefore **unavailable** - not zero, and not 0.5. The component is
 omitted and the remaining weights renormalise over what was actually
 measured, which is the same rule `payload_uniformity` follows in the beaconing
 analyzer. Substituting a value here would invent the single most important
@@ -51,7 +51,7 @@ omitted.
 **And the claim changes with it.** `exfiltrates_to` asserts an anomalous
 *outbound* volume. With no direction observed, "outbound" is a word the
 telemetry cannot support, so the predicate is unreachable on NetFlow no matter
-what the remaining three signals score — the strongest available claim is
+what the remaining three signals score - the strongest available claim is
 `transfers_anomalous_volume`, which asserts only that the volume between two
 endpoints departs from a baseline, and which the deviation component does
 ground. Dropping a measurement while keeping the claim it existed to justify
@@ -60,8 +60,8 @@ is harder to see.
 
 That is not a hypothetical. Scored before this rule existed, CTU-13 scenario 3
 produced 176 `exfiltrates_to` findings across 35 hosts at a median confidence
-of 0.892 — every one a critical outbound accusation derived from telemetry
-with no direction in it — and the corroboration they earned moved the infected
+of 0.892 - every one a critical outbound accusation derived from telemetry
+with no direction in it - and the corroboration they earned moved the infected
 host from queue rank 2 to rank 5. `docs/benchmarks.md` §7 has the account.
 
 ## One predicate per source
@@ -77,7 +77,7 @@ decided first by *what was measured* and only then by how high it scored:
 A source then emits findings in its **highest available** band only.
 `voidai.correlate` multiplies an incident's priority by the number of distinct
 predicates on the host, and a host that earned `exfiltrates_to` would
-otherwise corroborate itself by restating the same score under a weaker verb —
+otherwise corroborate itself by restating the same score under a weaker verb - 
 the failure mode the `non_corroborating` set exists to prevent for `precedes`.
 A host exfiltrating to two destinations still gets a finding for each, under
 the one predicate.
@@ -85,7 +85,7 @@ the one predicate.
 `contacts_rare_destination` is additionally in `non_corroborating`, because it
 fires on a single cheap signal and is LOW severity: it enriches an incident
 that other evidence already created and can never raise a host's rank alone.
-Its gates are correspondingly hard — a byte floor, a flow floor, a prevalence
+Its gates are correspondingly hard - a byte floor, a flow floor, a prevalence
 ceiling, and a `max_findings` an order of magnitude tighter than the rest.
 
 ## Validation
@@ -93,7 +93,7 @@ ceiling, and a `max_findings` an order of magnitude tighter than the rest.
 Sensitivity and specificity are measured against a seeded synthetic corpus
 (`EgressCorpusGenerator`) whose benign traffic includes the categories that
 break volume detectors: a nightly backup, a cloud sync, and a software mirror.
-**That is the synthetic half.** Real-capture figures from CTU-13 are pending —
+**That is the synthetic half.** Real-capture figures from CTU-13 are pending - 
 see `docs/benchmarks.md`, which says so in the same sentence as every number
 on this page.
 
@@ -135,7 +135,7 @@ _REQUIRED = frozenset({"ts", "src_ip", "dst_ip", "orig_bytes"})
 class EgressConfig:
     """Tunables, set to favour precision over recall.
 
-    Two of them — `min_bytes` and `rare_min_bytes` — are floors on how much
+    Two of them - `min_bytes` and `rare_min_bytes` - are floors on how much
     data must move before this analyzer will say anything at all, and they are
     the difference between an exfiltration detector and a list of every
     conversation on the network. They are set from the shape of the problem
@@ -206,7 +206,7 @@ class EgressConfig:
 
 
 #: Ordering of the bands, strongest first. Used to keep one source to one
-#: predicate — see the module docstring.
+#: predicate - see the module docstring.
 _BANDS: dict[Predicate, int] = {
     Predicate.EXFILTRATES_TO: 2,
     Predicate.TRANSFERS_ANOMALOUS_VOLUME: 1,
@@ -267,7 +267,7 @@ def score_transfer(
 
     `egress_ratio` and `novelty_fraction` are `None` when the sensor could not
     supply them. `host_baseline` is the host's per-destination outbound byte
-    totals, *including* this destination — excluding it would need a fresh
+    totals, *including* this destination - excluding it would need a fresh
     median per pair and would inflate every deviation by removing the sample
     that is being judged.
 
@@ -332,10 +332,10 @@ class EgressAnalyzer(BaseAnalyzer):
         """Two streaming passes, neither materialising the capture.
 
         Pass one groups to one row per (source, destination) carrying only
-        scalars — flow count, byte totals, first and last timestamp. Every
+        scalars - flow count, byte totals, first and last timestamp. Every
         measurement this analyzer makes is derived from those scalars or from
         small aggregations over the summary itself, so the expensive part of
-        `beaconing.py` — gathering per-pair arrays — is never needed at all.
+        `beaconing.py` - gathering per-pair arrays - is never needed at all.
 
         Pass two runs after scoring and after the caps have been applied, and
         gathers artifact locators for the handful of pairs actually being
@@ -399,8 +399,8 @@ class EgressAnalyzer(BaseAnalyzer):
         where the bytes went, not about which port carried them, and a host
         that spread one transfer across 443 and 8443 should be measured once.
 
-        `orig_bytes` is summed null-skipping, so `measured_flows` — the count
-        of flows that actually carried a figure — is aggregated alongside it.
+        `orig_bytes` is summed null-skipping, so `measured_flows` - the count
+        of flows that actually carried a figure - is aggregated alongside it.
         Polars sums an all-null column to 0, and a 0 here would be a sensor
         that records no byte counts masquerading as a silent host.
         """

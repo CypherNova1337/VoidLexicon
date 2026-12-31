@@ -10,7 +10,7 @@ published before.
 
 These tests need no capture. `RealCaptureResult` is a scoring object over a
 list of findings and a label set, so the interesting cases can be built by
-hand — including the one that actually happened.
+hand - including the one that actually happened.
 """
 
 from __future__ import annotations
@@ -104,7 +104,7 @@ class TestC2Confidence:
         """A denominator of "all findings" moves whenever the analyzer mix does.
 
         Three beaconing findings and four of other kinds. The C2 beacon is
-        second-strongest of the beacons, and that is the rank — the other four
+        second-strongest of the beacons, and that is the rank - the other four
         are not competing for a position in this ordering.
         """
         findings = [
@@ -173,7 +173,7 @@ def tiny_capture(tmp_path: Path) -> Path:
     120 check-ins at 60s over two hours, which clears the beaconing analyzer's
     minimum count and its one-hour minimum span. A shorter capture parses and
     scores fine and finds nothing, which would make every assertion below
-    vacuously true — the failure mode engineering rule 8 exists to prevent.
+    vacuously true - the failure mode engineering rule 8 exists to prevent.
     """
     rows = [
         _row(
@@ -209,7 +209,7 @@ class TestHarnessEndToEnd:
     """The scoring path over a real file, through the real parser.
 
     The measures above are pure functions over a findings list, which is what
-    makes them testable — but it also means they can be right while the code
+    makes them testable - but it also means they can be right while the code
     calling them is not. Three analyzers run here against NetFlow, which is
     the sensor with no `resp_bytes` column, so the harness is exercised in the
     configuration the real captures use.
@@ -224,7 +224,7 @@ class TestHarnessEndToEnd:
         assert result.infected_hosts == {INFECTED}
         assert result.infected_host_detected
 
-        # Not `is not None` — a None here would pass every downstream
+        # Not `is not None` - a None here would pass every downstream
         # assertion by being absent rather than by being right.
         confidence = result.c2_beaconing_confidence
         assert confidence is not None and confidence > 0.0
@@ -248,8 +248,8 @@ class TestHarnessEndToEnd:
 
 
 #: Verbatim from scenario 6: a DNS server answering the bot. Labelled `Botnet`
-#: because it is the botnet's traffic — the label does not say which end is
-#: the bot — and padded after the source, as short endpoints are.
+#: because it is the botnet's traffic - the label does not say which end is
+#: the bot - and padded after the source, as short endpoints are.
 _SERVER_REPLY = (
     "2011-08-16 10:02:08.871\t0.000\tUDP\t147.32.80.9:53\t\t->\t147.32.84.165:1025\tINT"
     "\t0\t1\t427\t1\tBotnet\n"
@@ -261,7 +261,7 @@ class TestInfectedHosts:
     """A host is infected when the authors document it and the labels agree.
 
     Read as "every source of a labelled flow", scenario 3 has 3,347 infected
-    hosts — a DNS server among them — for a capture documented as having one
+    hosts - a DNS server among them - for a capture documented as having one
     bot. The first parser hid that by accident: padded rows lost their labels,
     and server endpoints are the short ones that get padded.
     """

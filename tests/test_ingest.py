@@ -1,7 +1,7 @@
 """Parser tests.
 
-Zeek's TSV dialect has enough quirks — comment headers, `-` as null, dotted
-field names, optional gzip — that a round-trip test through a real file is
+Zeek's TSV dialect has enough quirks - comment headers, `-` as null, dotted
+field names, optional gzip - that a round-trip test through a real file is
 worth more than any number of hand-built DataFrames.
 """
 

@@ -16,8 +16,8 @@ It needs `cmake` and a C++ compiler, and takes a few minutes.
 
 ## Fetching a model
 
-Any GGUF chat model llama.cpp can load will work. The target tier is **1.5B–4B
-parameters at 4-bit quantisation** — small enough to run on hardware an
+Any GGUF chat model llama.cpp can load will work. The target tier is **1.5B-4B
+parameters at 4-bit quantisation**, small enough to run on hardware an
 individual owns.
 
 ```bash
@@ -57,8 +57,8 @@ claims struck      0
 
 Re-measured on 8 October 2026, after the CTU-13 parser correction described at
 the top of [`benchmarks.md`](benchmarks.md); the incident now carries four
-findings where it carried two. Detection throughput is unaffected — 103,166
-records/second — because the two stages are metered separately. The receipt
+findings where it carried two. Detection throughput is unaffected - 103,166
+records/second - because the two stages are metered separately. The receipt
 reports them on separate lines for exactly that reason.
 
 ## What a 1.5B model gets wrong, and what was done about it
@@ -96,7 +96,7 @@ without understanding.
 
 Catches: claims with no citation, citations that do not resolve to a finding
 the brief actually showed, and claims naming an address, domain or port absent
-from the cited evidence. That last one matters most — an invented IP address
+from the cited evidence. That last one matters most, an invented IP address
 in an incident report reads exactly like a real one.
 
 Does not catch: a claim that is well-cited, names nothing invented, and is
@@ -105,17 +105,17 @@ fabricates nothing. Only better grounding fixes that class, which is why the
 three fixes above are about the prompt rather than the filter.
 
 A measured instance that is not yet fixed. On `voidai demo`'s
-false-positive incident — a single `executes_rare_process` finding at 0.98 —
+false-positive incident: a single `executes_rare_process` finding at 0.98 -
 Qwen2.5-1.5B calls that confidence "low" on **3 of 8 seeds**, once as a
 verified claim, because its citation is real. The obvious suspect was the
 brief printing `confidence 0.98 (medium)`, with the predicate's severity where
 an adjective for the number would sit. Relabelled as `severity medium`, the
-same eight seeds gave **2 of 8**, and different seeds misread — noise, not a
-fix — so the change was not kept. In the two full demo runs made, the
+same eight seeds gave **2 of 8**, and different seeds misread, noise, not a
+fix - so the change was not kept. In the two full demo runs made, the
 top-ranked incident did not show it; two runs is not a measurement of that.
 
 A second, on the top-ranked incident itself: the model has described the
-compromised host as "a controlled environment" — once as a verified claim,
+compromised host as "a controlled environment", once as a verified claim,
 because every finding it cites is real. Nothing in the prompt contains
 "control" or "environment"; the phrase is the model's own. The wording also
 varies by llama.cpp build: on the same capture, with the same seed, a locally

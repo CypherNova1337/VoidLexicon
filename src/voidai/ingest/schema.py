@@ -47,7 +47,7 @@ DNS_SCHEMA: dict[str, pl.DataType] = {
     "query": pl.Utf8,
     "qtype": pl.Utf8,
     "rcode": pl.Utf8,
-    "answers": pl.Utf8,  # joined with ';' — kept flat for cheap columnar ops
+    "answers": pl.Utf8,  # joined with ';' - kept flat for cheap columnar ops
     "source_file": pl.Utf8,
     "source_line": pl.Int64,
 }
@@ -55,7 +55,7 @@ DNS_SCHEMA: dict[str, pl.DataType] = {
 # TLS session records (Zeek ssl.log)
 
 #: `ja3` and `ja3s` are **not** written by a stock Zeek. They appear only when
-#: the JA3 package is loaded, so the column is frequently absent — and, on a
+#: the JA3 package is loaded, so the column is frequently absent - and, on a
 #: partially-configured sensor, frequently present and empty. Analyzers must
 #: therefore treat a null fingerprint as *unmeasured* rather than as a
 #: fingerprint that happens to be blank; see `analyzers/tlsdga.py`.
@@ -83,14 +83,14 @@ SSL_SCHEMA: dict[str, pl.DataType] = {
 #: host analyzer makes is a prevalence across distinct values of this column,
 #: so a capture that cannot populate it cannot support the predicates at all.
 #:
-#: `parent_image` is null for the roots of a process tree — a process whose
+#: `parent_image` is null for the roots of a process tree - a process whose
 #: parent started before the capture window. That is an ordinary outcome and
 #: not a parse failure, so joins on it must keep nulls rather than drop them.
 #:
 #: Sysmon writes far more than this. The columns kept are the ones a
 #: prevalence or lineage measurement reads, plus enough to mint an Artifact;
 #: `conform` drops the other forty on the way in, which is what keeps a
-#: process-creation log — denser per host-hour than any connection log — from
+#: process-creation log - denser per host-hour than any connection log - from
 #: costing more memory than the capture it describes.
 PROCESS_SCHEMA: dict[str, pl.DataType] = {
     "ts": pl.Float64,  # epoch seconds

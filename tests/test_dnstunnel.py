@@ -58,7 +58,7 @@ class TestRegisteredDomainExpr:
     """The vectorised reduction must agree with the function, exactly.
 
     Two public-suffix rules that disagree would split the same zone two ways
-    in two analyzers — the tunnelling analyzer would score `example.co.uk`
+    in two analyzers - the tunnelling analyzer would score `example.co.uk`
     while the DGA analyzer scored `co.uk`, and the same capture would produce
     two incompatible pictures of one estate.
     """
@@ -114,7 +114,7 @@ class TestSubdomainOf:
         assert subdomain_of("example.com", "example.com") == ""
 
     def test_an_empty_zone_leaves_the_name_intact(self) -> None:
-        """`name[:-len("")]` is `name[:0]` — the whole string, silently gone."""
+        """`name[:-len("")]` is `name[:0]` - the whole string, silently gone."""
         assert subdomain_of("evil.example.com", "") == "evilexamplecom"
 
 
@@ -149,7 +149,7 @@ class TestScoreZone:
         Reputation services encode hashes into subdomains: high cardinality,
         long names, structured payload. Only entropy separates them, and hex
         tops out at 4.0 bits/char against base32's 5.0. On the synthetic
-        corpus this scores 0.57 against a 0.62 threshold — correct, but by
+        corpus this scores 0.57 against a 0.62 threshold - correct, but by
         0.05.
 
         The threshold is deliberately not widened. There is no real labelled

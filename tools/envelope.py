@@ -11,19 +11,19 @@ saying which is which.
 A Pi 5 differs from a development machine along four axes. Three of them can
 be imposed on an x86 VM with the kernel's own accounting, and one cannot:
 
-  **Memory ceiling** — reproduced exactly. A cgroup memory limit with swap
+  **Memory ceiling** - reproduced exactly. A cgroup memory limit with swap
     pinned to the same value is the same mechanism a 4GB Pi enforces: the
     allocation fails or the OOM killer fires. Nothing is approximated.
 
-  **Core count** — reproduced exactly. A Pi 5 has four cores; a cpuset with
+  **Core count** - reproduced exactly. A Pi 5 has four cores; a cpuset with
     four CPUs has four cores.
 
-  **CPU throughput** — reproduced only as a *sweep*. A CFS quota can make a
+  **CPU throughput** - reproduced only as a *sweep*. A CFS quota can make a
     core slower, but a Cortex-A76 at 2.4GHz and a Xeon at 2.1GHz differ in
     instructions per cycle, not just clock, so no single quota is "a Pi". The
     sweep therefore reports a curve, and real hardware locates itself on it.
 
-  **Instruction set** — NOT reproduced. This is x86-64. aarch64 has different
+  **Instruction set** - NOT reproduced. This is x86-64. aarch64 has different
     wheels, different SIMD, and a different allocator profile. Anything that
     would only fail on ARM will pass here.
 

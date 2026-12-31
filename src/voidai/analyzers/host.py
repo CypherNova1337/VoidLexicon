@@ -2,7 +2,7 @@
 
 Two predicates, one analyzer, because they share a parser and a baseline and
 because only something that sees both can tell when they are describing the
-same event — see `_subsume` below.
+same event - see `_subsume` below.
 
     executes_rare_process      this machine ran a binary the estate does not
     exhibits_anomalous_lineage this parent spawned a child it does not spawn
@@ -11,7 +11,7 @@ same event — see `_subsume` below.
 
 The Lexicon says what they mean: `executes_rare_process` is *"runs a process
 rare across the observed estate"*, and `exhibits_anomalous_lineage` is *"a
-parent/child relationship inconsistent with normal system behaviour"* — where
+parent/child relationship inconsistent with normal system behaviour"* - where
 the only thing this analyzer knows about normal is what the estate did.
 
 Estate prevalence is therefore not a *component* of these scores. It is the
@@ -22,7 +22,7 @@ machine is scored against nothing.
 That is engineering rule 6 at its second level, and the answer is the same one
 cluster 1 reached for `exfiltrates_to` on direction-blind NetFlow: **if the
 defining signal is unavailable, the verb is unsayable.** Unlike cluster 1
-there is no weaker predicate to fall back to — the Lexicon has no
+there is no weaker predicate to fall back to - the Lexicon has no
 `executes_process_from_unusual_path`, and minting one is a grammar change,
 which is cross-cutting work and not this analyzer's to do. So the analyzer
 gates and emits nothing, and `estate_baseline` records why in terms an
@@ -30,8 +30,8 @@ operator can read (`voidai doctor --telemetry`).
 
 Three gates, in `EstateBaseline.gate`. Two are ordinary floors. The third is
 not, and it is the one that matters: **the share of images seen on exactly one
-host.** Host count alone passes an estate that is wide but shallow — thirty
-machines observed for twenty seconds each — where every image is still a
+host.** Host count alone passes an estate that is wide but shallow - thirty
+machines observed for twenty seconds each - where every image is still a
 singleton and every rarity score is still 1.0. The threshold was set from real
 telemetry rather than judgement; `docs/benchmarks.md` section 11 has the
 numbers.
@@ -43,11 +43,11 @@ from describing one event twice.
 
 If the estate has never run this binary, the story is the binary, and the
 verb is `executes_rare_process`. Its parentage is evidence inside that
-finding, not a second finding — a novel image trivially has a novel parent
+finding, not a second finding - a novel image trivially has a novel parent
 edge, so reporting both would be one observation counted twice.
 
-If the binary is ordinary and only the *relationship* is not — `winword.exe`
-spawning `cmd.exe`, where both run on every machine in the estate — the story
+If the binary is ordinary and only the *relationship* is not - `winword.exe`
+spawning `cmd.exe`, where both run on every machine in the estate - the story
 is the relationship, and the verb is `exhibits_anomalous_lineage`.
 
 That division is structural rather than a filter bolted on afterwards: the
@@ -88,22 +88,22 @@ spawned by an Office application on one.
 entropy. Entropy was measured against the real corpus and removed, for a
 reason that is not section 9's. Section 9 found entropy fails on
 6-to-20-character domain labels because at that length it measures length.
-Command lines are hundreds of characters, so that objection does not apply —
+Command lines are hundreds of characters, so that objection does not apply - 
 and it fails anyway, harder: the encodings attackers actually use are *less*
 entropic than ordinary command lines. The 7,106-character base64 Empire
 payload in `tests/data` scores 4.44 bits, the exact median of the corpus,
 while a routine `cvtres.exe` invocation with a temporary path scores 5.52.
 Ranking by entropy puts the attack at the fiftieth percentile.
 
-Length alone does separate it — 7,106 characters against a 99th percentile of
-308 — but only against the image's *own* baseline, and a length component
+Length alone does separate it - 7,106 characters against a 99th percentile of
+308 - but only against the image's *own* baseline, and a length component
 scored against a global constant is a constant drag on every score rather
 than a signal. So the command line is carried in the evidence payload, where
 an analyst reads it, and not in the arithmetic. A per-image length deviation
 is the candidate replacement, and it is noted in the benchmarks rather than
 guessed at here.
 
-**Chain surprisal.** The ancestry is walked, reported, and pivoted on —
+**Chain surprisal.** The ancestry is walked, reported, and pivoted on - 
 `explorer -> winword -> cmd -> powershell` is a different sentence from
 `explorer -> cmd`, and an analyst needs the first one. It is deliberately not
 *scored*. Three formulations were tried: the mean edge anomaly along the chain
@@ -159,7 +159,7 @@ class _Scored(Protocol):
     """What `_cap` needs of a score: a number to rank by.
 
     Both score types satisfy it, and stating the requirement rather than
-    taking `object` keeps the two capped lists distinguishable — a cap that
+    taking `object` keeps the two capped lists distinguishable - a cap that
     returned `object` let a lineage score reach `_process_finding` without
     complaint.
     """
@@ -172,7 +172,7 @@ _Score = TypeVar("_Score", bound=_Scored)
 
 #: Directory prefixes any unprivileged user can write to. A graded *prior* over
 #: filesystem structure, in the same sense `destination_rarity` is a prior over
-#: prevalence — not a signature list, and it names no malware, no tool and no
+#: prevalence - not a signature list, and it names no malware, no tool and no
 #: technique. The design notes warn against this drifting into a rule
 #: list; the test is whether the table grows when new attacks appear, and this
 #: one grows only when Windows does.
@@ -228,14 +228,14 @@ class HostConfig:
     surprisal_cap_bits: float = 6.0
     #: Child executions a parent needs before `P(child | parent)` means
     #: anything. An application observed spawning one process has spawned
-    #: 100% of its children exactly once, and scoring that as unremarkable —
-    #: or as remarkable — is a claim from a sample of one. Below the floor the
+    #: 100% of its children exactly once, and scoring that as unremarkable - 
+    #: or as remarkable - is a claim from a sample of one. Below the floor the
     #: component is omitted and the two breadths carry the finding (rule 6).
     min_frequency_samples: int = 20
 
     #: How far up a process tree the ancestry walk climbs. Each level costs
     #: one bounded scan (see `_ancestry`), so this is a memory-for-passes
-    #: trade and not an accuracy one — the chain is reported, not scored.
+    #: trade and not an accuracy one - the chain is reported, not scored.
     max_chain_depth: int = 4
 
     #: Ceiling on emitted findings. Both ceilings are **per predicate**, so
@@ -362,7 +362,7 @@ class LineageScore:
     def chain_text(self) -> str:
         """The ancestry as a sentence, which is what makes the finding legible.
 
-        Not scored — see the module docstring — but reported everywhere,
+        Not scored - see the module docstring - but reported everywhere,
         because `explorer.exe -> winword.exe -> cmd.exe` and
         `explorer.exe -> cmd.exe` are different things for a responder to read
         even where the arithmetic cannot yet tell them apart.
@@ -379,7 +379,7 @@ class LineageScore:
             else f", and {self.parent_name} has spawned too little for a frequency to be read"
         )
         return (
-            f"weighted geometric mean of [{parts}]; {self.chain_text()} — this edge is on "
+            f"weighted geometric mean of [{parts}]; {self.chain_text()} - this edge is on "
             f"{self.pair_hosts} host(s) against {self.parent_hosts} running {self.parent_name} "
             f"and {self.child_hosts} running {self.child_name}, of {self.estate_hosts}"
             f"{frequency}"
@@ -406,7 +406,7 @@ def path_anomaly(path: str | None) -> float | None:
 
     Four bands rather than a flag. A flag would annihilate the geometric mean
     for anything under `System32`, and the binaries most often abused live
-    exactly there — so a system path scores low, not zero, and a genuinely
+    exactly there - so a system path scores low, not zero, and a genuinely
     unusual one can still surface on the strength of the other components.
 
     Returns None when the sensor recorded no image path, so the weight
@@ -493,7 +493,7 @@ def score_lineage(
 
     Both breadths are conditional prevalences: the share of the machines
     running one end of the edge on which the edge itself is *not* seen. Each
-    needs at least two hosts at that end before it says anything — an image
+    needs at least two hosts at that end before it says anything - an image
     that runs on one machine is spawned the way it is spawned on one machine,
     and calling that typical or atypical is a claim from a sample of one. The
     unmeasurable one is omitted and the weights renormalise (rule 6).
@@ -542,7 +542,7 @@ def host_summary(frame: pl.DataFrame | pl.LazyFrame) -> pl.DataFrame:
 
     Public because `voidai doctor --telemetry` needs the same arithmetic the
     analyzer gated on, and a second implementation of it would eventually
-    disagree — the defect `dnstunnel.registered_domain_expr` exists to
+    disagree - the defect `dnstunnel.registered_domain_expr` exists to
     prevent, one level up.
     """
     scan = frame.lazy() if isinstance(frame, pl.DataFrame) else frame
@@ -605,7 +605,7 @@ def _prevalence_ceiling(threshold: float, weight: float) -> int:
     """Most hosts an image can run on and still reach `threshold`.
 
     Every other component is at most 1.0, so a score is bounded above by
-    `rarity ** weight` — and because absent components only *raise* the
+    `rarity ** weight` - and because absent components only *raise* the
     prevalence weight when they renormalise, the nominal weight gives the
     loosest bound. Inverting `destination_rarity` at that bound gives the
     largest prevalence worth gathering arrays for, which is the same gate the
@@ -633,7 +633,7 @@ class HostAnalyzer(BaseAnalyzer):
         """Two streaming passes, then a bounded ancestry walk.
 
         Pass 1 groups the capture to one row per (host, parent, image) holding
-        only scalars — a count and a first/last timestamp. That is enough to
+        only scalars - a count and a first/last timestamp. That is enough to
         describe the whole estate and to decide which triples could possibly
         qualify, and it streams.
 
@@ -682,7 +682,7 @@ class HostAnalyzer(BaseAnalyzer):
         # the *capped* list is a hole: a rare-process finding dropped by the
         # per-host ceiling stops suppressing its lineage twin, and the
         # duplicate the ceiling was meant to bound reappears under the other
-        # predicate — as a second behaviour of the same host, which is the
+        # predicate - as a second behaviour of the same host, which is the
         # promotion `_subsume` exists to prevent.
         process_scores = self._score_processes(rows, images, baseline)
         lineage_scores = self._score_lineage(
@@ -722,8 +722,8 @@ class HostAnalyzer(BaseAnalyzer):
         The graph is the estate's observed lineage: one node per image name,
         one directed edge per parent→child relationship, weighted by how often
         it was seen. `P(child | parent)` comes off its out-strength, which is
-        the measurement called for — parent-to-child pairs scored
-        against observed frequency — expressed as the graph it is.
+        the measurement called for - parent-to-child pairs scored
+        against observed frequency - expressed as the graph it is.
 
         `networkx` has been a core dependency since the beginning and this is
         the first place a directed one earns its keep. The second is
@@ -771,14 +771,14 @@ class HostAnalyzer(BaseAnalyzer):
 
         Two hoisted gates, neither of them a guess.
 
-        The rarity ceiling is derived from the threshold and the weight — see
+        The rarity ceiling is derived from the threshold and the weight - see
         `_prevalence_ceiling`. The lineage gate is the weaker of the two
         breadths: a score is bounded above by `max(parent_breadth,
         child_breadth)` raised to its weight, so an edge seen on every host
         that runs either end cannot reach the threshold no matter what the
         frequency says. Both are gates the scorer applies anyway, hoisted
         forward so pass 2 never gathers arrays for a row destined to be
-        rejected — the shape is `beaconing._candidates`.
+        rejected - the shape is `beaconing._candidates`.
         """
         image_ceiling = _prevalence_ceiling(
             self.config.score_threshold, _PROCESS_WEIGHTS["image_prevalence"]
@@ -808,8 +808,8 @@ class HostAnalyzer(BaseAnalyzer):
         """Gather executions, command lines and locators for candidates alone.
 
         `nulls_equal` is not optional. `parent_name` is null at the root of a
-        process tree — a process whose parent started before the capture
-        window — and a default join would silently drop exactly the rows a
+        process tree - a process whose parent started before the capture
+        window - and a default join would silently drop exactly the rows a
         first execution on a freshly compromised host produces.
 
         Columns are sorted by `ts` inside the aggregation rather than the
@@ -852,8 +852,8 @@ class HostAnalyzer(BaseAnalyzer):
         for the whole capture is what rule 3 exists to prevent.
 
         Returned as a `nx.DiGraph` of GUIDs so the walk in `_chain` is
-        protected from a cycle. Duplicated GUIDs happen — a collector that
-        replays a spool writes the same record twice — and a plain parent
+        protected from a cycle. Duplicated GUIDs happen - a collector that
+        replays a spool writes the same record twice - and a plain parent
         pointer chased in a loop does not terminate.
         """
         tree = nx.DiGraph()
@@ -885,7 +885,7 @@ class HostAnalyzer(BaseAnalyzer):
         """The ordered ancestry above a process, oldest first.
 
         Truncated when the walk runs out of depth or reaches a GUID the
-        capture does not hold — a process whose parent started before the
+        capture does not hold - a process whose parent started before the
         window. Both are reported, because a chain that stops because the
         capture stopped is not the same claim as one that stops at a root.
         """
@@ -1160,7 +1160,7 @@ def _name_expr(column: str) -> pl.Expr:
     """`image_name`, as a pushed-down Polars expression.
 
     Kept in step with the Python `image_name` by
-    `tests/test_host.py::test_the_two_normalisers_agree` — two spellings of
+    `tests/test_host.py::test_the_two_normalisers_agree` - two spellings of
     one rule that disagreed would split an image two ways in one analyzer,
     which is the defect `dnstunnel.registered_domain_expr` guards against.
     """
@@ -1177,7 +1177,7 @@ def _name_expr(column: str) -> pl.Expr:
 def _conditional(graph: nx.DiGraph, parent: str, child: str, config: HostConfig) -> float | None:
     """P(child | parent) from the lineage graph's out-strength, or None.
 
-    Returns None — not 1.0 — when the parent has spawned too little for a
+    Returns None - not 1.0 - when the parent has spawned too little for a
     frequency to mean anything. An application observed launching one process
     has launched 100% of its children exactly once, and 1.0 there is not the
     observation "this is what it always does"; it is an artefact of the sample
@@ -1198,7 +1198,7 @@ def _subsume(
     """(host, image) pairs the rare-process claim has already taken.
 
     One process creation can look like both predicates at once, and reported
-    as two findings it becomes two independent behaviours of the host — the
+    as two findings it becomes two independent behaviours of the host - the
     corroboration multiplier promoting an incident for one event observed
     twice. That is the argument that keeps `presents_rare_tls_fingerprint` out
     of the count, applied inside this analyzer instead.
@@ -1208,7 +1208,7 @@ def _subsume(
     execution; the analyzer that produced both knows exactly.
 
     Rare-process wins, which is not the "higher severity wins" rule it might
-    look like — `exhibits_anomalous_lineage` is the HIGH one. It wins because
+    look like - `exhibits_anomalous_lineage` is the HIGH one. It wins because
     it is the claim that identifies what is actually unusual. A binary the
     estate has never run trivially arrives on an edge the estate has never
     seen, so the lineage sentence is true and says nothing the rarity sentence
@@ -1262,8 +1262,8 @@ def _merge(left: dict[str, object], right: dict[str, object]) -> dict[str, objec
 def _first(values: object) -> str | None:
     """The first non-empty entry of a pass-2 list column.
 
-    Every column this is applied to holds strings — an image path, a hash, a
-    user, a GUID — so the return type is narrowed here rather than left as
+    Every column this is applied to holds strings - an image path, a hash, a
+    user, a GUID - so the return type is narrowed here rather than left as
     `object` for each caller to widen something else by accident.
     """
     if not isinstance(values, (list, tuple)):

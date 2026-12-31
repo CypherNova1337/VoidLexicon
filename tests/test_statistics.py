@@ -59,7 +59,7 @@ class TestCoefficientOfDispersion:
     def test_all_zero_values_are_not_treated_as_regular(self) -> None:
         """Guards against an all-zero byte column manufacturing a perfect score.
 
-        Zero dispersion feeds a payload-uniformity of 1.0 into the ensemble —
+        Zero dispersion feeds a payload-uniformity of 1.0 into the ensemble - 
         a free maximum on a fifth of the beaconing score, earned by a sensor
         that recorded no payload at all.
         """
@@ -236,7 +236,7 @@ class TestBimodalGapThreshold:
         threshold = bimodal_gap_threshold(np.diff(timestamps))
         assert threshold is not None
         starts, _ = coalesce_bursts(timestamps, np.ones(timestamps.size), threshold)
-        # Coalescing need not be perfect — an occasional burst splits — but the
+        # Coalescing need not be perfect - an occasional burst splits - but the
         # recovered period must describe the beacon rather than record framing.
         assert abs(starts.size - 120) <= 2
         assert np.median(np.diff(starts)) == pytest.approx(33.0, abs=0.5)

@@ -148,7 +148,7 @@ class TestScoreDomain:
         """Below six characters the model stops discriminating.
 
         Every label here is real, taken from the fixture, and every one scores
-        near the top of the character model — four bigrams of an abbreviation
+        near the top of the character model - four bigrams of an abbreviation
         are genuinely improbable English. No threshold separates them from a
         generated name, so the gate is a refusal to measure rather than a low
         score. Without it these four are the analyzer's only false positives
@@ -342,7 +342,7 @@ class TestRealTraffic:
     400 records from one host of a Stratosphere malware capture: Akamai CNAME
     chains, Microsoft telemetry, update services and certificate status
     lookups. It carries no `rcode`, so this measures the analyzer **without**
-    its heaviest component — which makes a clean result conservative and a
+    its heaviest component - which makes a clean result conservative and a
     dirty one worse than it looks.
     """
 
@@ -404,7 +404,7 @@ class TestTlsAnalyzer:
         A *partially* populated column is the realistic failure: a package
         loaded late, a log rotated mid-deployment, handshakes the sensor could
         not parse. If null rows are grouped rather than dropped, the hosts
-        missing a fingerprint become a group of their own — and because they
+        missing a fingerprint become a group of their own - and because they
         are few, that group is *rare*, so the analyzer reports the sensor's
         own gap as a rare TLS client on exactly the hosts it knows least
         about.
@@ -413,7 +413,7 @@ class TestTlsAnalyzer:
         null group spanning one host of forty-five is as rare as a bespoke
         implant and scores identically to one.
 
-        Blanking the *whole* column does not catch this — one fingerprint on
+        Blanking the *whole* column does not catch this - one fingerprint on
         every host is common, so no finding appears however the nulls are
         handled.
         """
@@ -426,7 +426,7 @@ class TestTlsAnalyzer:
             .alias("ja3")
         )
         findings = TlsDgaAnalyzer().analyze(AnalysisContext(ssl=gapped))
-        assert findings, "estate produced nothing at all — the assertion would be vacuous"
+        assert findings, "estate produced nothing at all - the assertion would be vacuous"
         for finding in findings:
             assert finding.subject.value != blind
 
@@ -455,7 +455,7 @@ class TestBothHalves:
         Section 2's real-capture figures were measured before this analyzer
         existed, and they stand only if adding it changes nothing there. It
         has no connection-derived signal at all, so it must contribute exactly
-        zero findings to a capture of that shape — asserted rather than
+        zero findings to a capture of that shape - asserted rather than
         assumed, because "it probably does nothing" is how a benchmark
         silently stops being comparable.
         """
@@ -478,7 +478,7 @@ class TestBothHalves:
         an archived report cites them.
 
         The failure this guards is specific. A generated family has hundreds
-        of names scoring an identical 1.0, and only three are reported — so
+        of names scoring an identical 1.0, and only three are reported - so
         without a total order the exemplars are chosen by whatever order
         `group_by` happened to return, which Polars does not promise to keep
         stable between runs.
@@ -550,7 +550,7 @@ class TestCorrelation:
 
     def test_a_generation_family_does_corroborate(self) -> None:
         """A host running a DGA is doing a second thing, not restating the
-        first — the conjunction the multiplier exists to surface."""
+        first - the conjunction the multiplier exists to surface."""
         from voidai.correlate import CorrelationConfig
 
         assert (

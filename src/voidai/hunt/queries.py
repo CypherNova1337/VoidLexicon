@@ -2,8 +2,8 @@
 
 This module is the Lexicon's argument made concrete.
 
-A finding written as prose — "host 10.0.1.14 looks like it might be beaconing
-to 45.83.220.17" — cannot be mechanically turned into a detection rule.
+A finding written as prose - "host 10.0.1.14 looks like it might be beaconing
+to 45.83.220.17" - cannot be mechanically turned into a detection rule.
 Something has to read it and decide what the indicator was, what field it
 belongs in, and what the query should ask. That is a job for a person, or for
 a model that will occasionally get it wrong.
@@ -16,7 +16,7 @@ values. No model is involved and none is needed.
 
 ## These are hunts, not re-detections
 
-The obvious generated query — "find the traffic that produced this finding" —
+The obvious generated query - "find the traffic that produced this finding" - 
 is useless, because you already have it. A hunt pivots on the *indicator* and
 asks who else touched it, with the known subject excluded so the answer is new
 information:
@@ -34,7 +34,7 @@ them. Every value interpolated into a query is escaped for its dialect, and
 non-printable characters are stripped before that. A generated hunt query is a
 string an analyst will paste into a console holding production credentials,
 and treating it as trusted because *we* generated it would be exactly
-backwards — we generated it *from attacker-controlled input*.
+backwards - we generated it *from attacker-controlled input*.
 """
 
 from __future__ import annotations
@@ -46,7 +46,7 @@ from enum import Enum
 from voidai.lexicon import Entity, EntityType, Finding, Incident, Predicate, Severity
 
 #: Namespace for deriving a stable Sigma rule UUID from a finding ID. Sigma
-#: requires a UUID in the `id` field, and VoidLexicon IDs are content-addressed —
+#: requires a UUID in the `id` field, and VoidLexicon IDs are content-addressed - 
 #: so a v5 derivation keeps the rule ID reproducible across runs too.
 _SIGMA_NAMESPACE = uuid.UUID("6ba7b812-9dad-11d1-80b4-00c04fd430c8")
 
@@ -107,7 +107,7 @@ _FIELDS: dict[Dialect, dict[str, str]] = {
     Dialect.ZEEK: {
         # No process telemetry: zeek-cut reads Zeek logs and Zeek does not
         # write one. The entries exist so the table stays total; a process
-        # pivot never reaches this dialect — see `_Pivot.dialects`.
+        # pivot never reaches this dialect - see `_Pivot.dialects`.
         "image": "image",
         "host": "host",
         "src": "id.orig_h",
@@ -120,7 +120,7 @@ _FIELDS: dict[Dialect, dict[str, str]] = {
 }
 
 #: Where each dialect looks for a telemetry class. These are the conventional
-#: defaults, not a claim about any particular deployment — an analyst will
+#: defaults, not a claim about any particular deployment - an analyst will
 #: retarget the table or index, and everything below it still holds.
 _SOURCES: dict[Dialect, dict[str, str]] = {
     Dialect.SIGMA: {
@@ -179,7 +179,7 @@ def escape(value: str, dialect: Dialect) -> str:
 
     The result is the *inner* text: the caller supplies the surrounding
     quotes. For Zeek that slot is a shell single-quoted `awk -v` assignment,
-    which needs both shell and awk escaping — awk applies backslash
+    which needs both shell and awk escaping - awk applies backslash
     processing to `-v` values, so backslashes are doubled first.
     """
     cleaned = _printable(value)
@@ -231,7 +231,7 @@ class _Pivot:
     rationale: str
     #: How the value should be compared. A tunnelling zone must be matched as
     #: a *suffix*: the indicator is `tunnel.example.com`, but no query is ever
-    #: for that name — every one is `<encoded-chunk>.tunnel.example.com`. An
+    #: for that name - every one is `<encoded-chunk>.tunnel.example.com`. An
     #: equality test on the zone apex would return nothing, forever, and look
     #: like a clean estate.
     match: str = "exact"
@@ -248,7 +248,7 @@ class _Pivot:
     #: Dialects this pivot can be rendered in, or None for all of them. Only
     #: process pivots restrict it: `zeek-cut` reads Zeek logs, Zeek writes no
     #: process log, and a pipeline over a file that does not exist returns
-    #: nothing forever while looking like a clean estate — the same reason
+    #: nothing forever while looking like a clean estate - the same reason
     #: `matches_threat_intel` declines to pivot on a hash.
     dialects: tuple[Dialect, ...] | None = None
 
@@ -272,7 +272,7 @@ def _source_address(finding: Finding) -> str | None:
 
     A network hunt groups and excludes by a *source address* column. Before
     the asset inventory, a network finding's subject was always that address.
-    Since it, the subject may be the hostname the inventory resolved it to —
+    Since it, the subject may be the hostname the inventory resolved it to - 
     and a hostname written into `src_ip` compares against a column of
     addresses, matches nothing, and leaves a filter in the rule that silently
     excludes nobody.
@@ -310,8 +310,8 @@ def _pivot_for(finding: Finding) -> _Pivot | None:
 
     if finding.predicate is Predicate.MATCHES_THREAT_INTEL:
         # The one unary predicate that carries an indicator. Its *subject* is
-        # the indicator — the address or name that appeared in the operator's
-        # feed — so the pivot comes from the subject rather than the object,
+        # the indicator - the address or name that appeared in the operator's
+        # feed - so the pivot comes from the subject rather than the object,
         # and nothing is excluded: the question is which hosts touched it, and
         # every one of them is the answer.
         if subject.type is EntityType.IP:
@@ -406,7 +406,7 @@ def _pivot_for(finding: Finding) -> _Pivot | None:
             rationale=(
                 "A JA3 hash identifies a TLS client build, not a destination. "
                 "A second host presenting the same rare one is running the "
-                "same software — which is the question the estate's history "
+                "same software - which is the question the estate's history "
                 "answers and this capture cannot."
             ),
         )
@@ -416,7 +416,7 @@ def _pivot_for(finding: Finding) -> _Pivot | None:
         Predicate.EXHIBITS_ANOMALOUS_LINEAGE,
     ):
         # The pivot is the image name, and the question is which *other
-        # machines* ran it — so the subject column is the hostname rather than
+        # machines* ran it - so the subject column is the hostname rather than
         # a source address, and the known host is excluded so the answer is
         # new information. `matches_threat_intel`'s rationale applies here in
         # reverse: VoidLexicon measured rarity over one capture's window, and the
@@ -436,7 +436,7 @@ def _pivot_for(finding: Finding) -> _Pivot | None:
             rationale=(
                 "Rarity was measured over this capture's window. Whether the "
                 "image is rare in the estate's history, or merely rare in what "
-                "was captured, is the question this answers — and a second "
+                "was captured, is the question this answers - and a second "
                 "machine running it is a second machine to look at."
             ),
         )
@@ -519,7 +519,7 @@ def _kql(pivot: _Pivot, finding: Finding) -> str:
 
     exclusion = f'\n| where {fields[pivot.subject_field]} != "{source}"' if source else ""
     return (
-        f"// {_printable(pivot.title)} — VoidLexicon finding {finding.id}\n"
+        f"// {_printable(pivot.title)} - VoidLexicon finding {finding.id}\n"
         f"{table}\n"
         f"| where {predicate}{exclusion}\n"
         f"| summarize Events = count(), FirstSeen = min(TimeGenerated), "
@@ -545,7 +545,7 @@ def _spl(pivot: _Pivot, finding: Finding) -> str:
 
     exclusion = f' {fields[pivot.subject_field]}!="{source}"' if source else ""
     return (
-        f"``` {_printable(pivot.title)} — VoidLexicon finding {finding.id} ```\n"
+        f"``` {_printable(pivot.title)} - VoidLexicon finding {finding.id} ```\n"
         f"{index} {term}{exclusion}\n"
         f"| stats count AS events, min(_time) AS first_seen, max(_time) AS last_seen "
         f'BY {fields[pivot.subject_field]}\n'
@@ -582,7 +582,7 @@ def _zeek(pivot: _Pivot, finding: Finding) -> str:
     # signature name contains spaces. Under awk's default whitespace
     # separator, `ET TROJAN Beacon` becomes three fields and $2 is "TROJAN".
     return (
-        f"# {_printable(pivot.title)} — VoidLexicon finding {finding.id}\n"
+        f"# {_printable(pivot.title)} - VoidLexicon finding {finding.id}\n"
         f'cat {log} | zeek-cut {fields[pivot.subject_field]} {field} \\\n'
         f"  | awk -F'\\t' {assignments} '{condition} {{ print $1 }}' \\\n"
         f"  | sort | uniq -c | sort -rn"

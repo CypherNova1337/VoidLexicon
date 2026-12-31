@@ -394,7 +394,7 @@ class TestReasoner:
     def test_an_invented_address_in_the_fragment_still_strikes_the_narrative(self) -> None:
         """Trimming must not launder a fabrication. If the cut-off fragment
         names an address the evidence does not, the narrative is struck as it
-        would have been — the trim runs after the verifier, not before it."""
+        would have been - the trim runs after the verifier, not before it."""
         from voidai.reason.backend import NARRATIVE_CHAR_LIMIT
 
         kept = "The host beacons on a schedule."

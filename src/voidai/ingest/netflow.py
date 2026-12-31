@@ -19,12 +19,12 @@ followed by an extra tab: `147.32.80.13:80\t\t->` where a long endpoint gets
 one. A run of tabs is therefore one separator. Read positionally, a padded row
 shifts every column after the pad: a number lands in the label column, and
 when the pad follows the source, the arrow lands in the destination column as
-well. The first version of this parser did exactly that — 29% of scenario 6's
+well. The first version of this parser did exactly that - 29% of scenario 6's
 rows and 41% of scenario 3's were misread, and every one lost its label,
 including 43% of scenario 6's botnet rows. Collapsing the runs gives every one of the 17.8 million rows in both
 captures exactly twelve fields with the arrow in its column.
 
-Parsing is fully vectorised through Polars — no per-row Python. A row loop
+Parsing is fully vectorised through Polars - no per-row Python. A row loop
 costs about 37k flows/second, which turns the 66-hour CTU-13 scenario into a
 ten-minute wait on a desktop and something far worse on a Pi. The columnar
 path is roughly twenty times quicker and holds memory flat, which is the
@@ -56,7 +56,7 @@ _RAW_COLUMNS = [
     "label_raw",
 ]
 
-#: Rightmost colon only — IPv6 endpoints carry colons of their own, and
+#: Rightmost colon only - IPv6 endpoints carry colons of their own, and
 #: splitting on the first would mangle every one of them.
 _ENDPOINT = r"^(.*):([0-9]+)$"
 
@@ -73,7 +73,7 @@ LABEL_BACKGROUND = "background"
 def normalise_label(column: str) -> pl.Expr:
     """Collapse label dialects to botnet / normal / background.
 
-    Captures in the collection write the same ground truth several ways — a
+    Captures in the collection write the same ground truth several ways - a
     bare `Botnet`, or `flow=From-Botnet-V50-TCP-CC`. Matching on the substring
     covers both without a per-capture special case.
     """
@@ -114,18 +114,18 @@ def _client_to_server() -> pl.Expr:
     NetFlow exports both halves of every connection: `client:52431 -> web:443`
     is followed by `web:443 -> client:52431`. Analysed naively, the response
     half becomes a separate source→destination pair whose "destination port"
-    is the client's ephemeral port — and since a client holds that port for the
+    is the client's ephemeral port - and since a client holds that port for the
     life of the conversation, the reverse records form a regular series that
     scores as a textbook beacon. On CTU-13 scenario 6 this manufactured tens of
     false detections on ports like 49375 and 49397.
 
     A record is dropped only when its destination port is in the modern
-    ephemeral range *and* the source port is lower — that is, when it looks
+    ephemeral range *and* the source port is lower - that is, when it looks
     like a reply to a conversation some other record already describes.
 
     The obvious rule, "the server is whichever endpoint has the lower port",
     is wrong, and CTU-13 proves it. The scenario 6 bot sources its C2
-    connections from ports 1027-4985 — the Windows XP ephemeral range — while
+    connections from ports 1027-4985 - the Windows XP ephemeral range - while
     its controller listens on 5678. Under the lower-port rule the genuine
     command-and-control channel is classified as a reply and silently deleted,
     taking the only true positive in the capture with it. The narrow rule
@@ -159,13 +159,13 @@ def scan_labelled_netflow(path: str | Path, orient: bool = True) -> pl.LazyFrame
     telemetry: keeping analyzers from ever seeing it is the benchmark's job,
     and `voidai.eval.ctu13` strips it before analysis.
 
-    `orient` drops the response half of each conversation — see
+    `orient` drops the response half of each conversation - see
     `_client_to_server`. Disable it only to inspect raw bidirectional records.
     """
     path = Path(path)
 
     # Each line is read whole and split here rather than by the CSV reader,
-    # because a run of tabs is one separator in this format — see the module
+    # because a run of tabs is one separator in this format - see the module
     # docstring. `\x1f` never occurs in the files, so it keeps the reader from
     # splitting at all.
     scan = (

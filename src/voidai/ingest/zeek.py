@@ -35,7 +35,7 @@ def _open_text(path: Path) -> io.StringIO:
     `errors="replace"` covers a bad *decode*; it cannot cover a bad
     *decompress*. A rotated sensor directory routinely holds a `.gz` that was
     truncated mid-copy, or a plain file someone renamed. Those raise before any
-    text exists, so they are caught here and yield no records — the same
+    text exists, so they are caught here and yield no records - the same
     outcome as any other unreadable log, rather than a traceback.
     """
     if path.suffix == ".gz":
@@ -135,7 +135,7 @@ def read_dns_log(path: str | Path) -> pl.DataFrame:
 
     Not an aesthetic choice. `rcode` is the column the DGA analyzer reads to
     measure how much of a family failed to resolve, and taking the numeric
-    one means every downstream comparison is against the string `"3"` — a
+    one means every downstream comparison is against the string `"3"` - a
     value that carries no meaning to a reader of an evidence payload and that
     silently becomes `"3.0"` if any row in the file is null and the column
     infers as a float.
@@ -165,7 +165,7 @@ def read_dns_log(path: str | Path) -> pl.DataFrame:
 def read_ssl_log(path: str | Path) -> pl.DataFrame:
     """Parse a Zeek `ssl.log` into the normalised TLS schema.
 
-    The columns that make this log worth reading — `ja3` and `ja3s` — are
+    The columns that make this log worth reading - `ja3` and `ja3s` - are
     written by a Zeek *package*, not by the core script. A stock sensor emits
     an `ssl.log` with everything except the fingerprints, and `conform` turns
     that absence into a null column rather than an error, so the pipeline

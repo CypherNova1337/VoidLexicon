@@ -219,8 +219,8 @@ class TestNetFlowShapedTelemetry:
 
     NetFlow records total flow bytes as `orig_bytes` and has no responder
     figure at all, so `ingest/netflow.py` emits no `resp_bytes` column. The
-    analyzer has to treat that as an absent measurement — the same way
-    `beaconing` treats a missing payload column — and the tests below pin the
+    analyzer has to treat that as an absent measurement - the same way
+    `beaconing` treats a missing payload column - and the tests below pin the
     two ways it could get that wrong: reading the column as zero, or
     substituting a neutral value for it.
     """
@@ -254,7 +254,7 @@ class TestNetFlowShapedTelemetry:
     def test_defaulting_the_ratio_would_lose_every_planted_transfer(self) -> None:
         """Why omission is not a stylistic preference.
 
-        Substituting a neutral 0.5 — the obvious "reasonable" default — scores
+        Substituting a neutral 0.5 - the obvious "reasonable" default - scores
         the ratio component at zero, and under a geometric mean that is enough
         to sink every finding in the capture. The contrast is asserted rather
         than described, because the failing version emits no error and looks
@@ -284,7 +284,7 @@ class TestNetFlowShapedTelemetry:
 
         `exfiltrates_to` asserts an anomalous *outbound* volume. Direction is
         the one thing NetFlow does not record, so the predicate is unreachable
-        on it — and unreachable is not the same as "scores too low to reach".
+        on it - and unreachable is not the same as "scores too low to reach".
         The assertions below are deliberately built on a transfer that *does*
         clear the exfiltration threshold with the ratio omitted: the gate has
         to be on what was measured, not on the number that survived
@@ -359,7 +359,7 @@ class TestSeededCorpus:
 
         It is in the corpus on purpose: estate-wide rarity cannot defend
         against a large outbound destination that exactly one machine uses,
-        and no amount of tuning changes that — it needs asset context VoidLexicon
+        and no amount of tuning changes that - it needs asset context VoidLexicon
         does not have. Pinned here so the *count* cannot grow unnoticed while
         the limitation is written up as a single known case.
         """
@@ -406,7 +406,7 @@ class TestBands:
         bands. Reporting all three would hand `voidai.correlate` two extra
         predicates on one host, and the corroboration multiplier would read
         one analyzer restating one measurement as three independent opinions
-        — the failure `non_corroborating` exists to prevent for `precedes`.
+        - the failure `non_corroborating` exists to prevent for `precedes`.
         Only the strongest band survives, and the weaker destinations go
         unreported rather than being restated under a lesser verb.
         """
@@ -446,7 +446,7 @@ class TestBands:
     def test_volume_claim_requires_a_measured_baseline_deviation(self) -> None:
         """The predicate says the volume deviates from a baseline.
 
-        Five hosts here reach three destinations each — too few for any of
+        Five hosts here reach three destinations each - too few for any of
         them to have a distribution, so `robust_deviation` returns None and
         the component is omitted. The remaining three signals still combine to
         0.64, comfortably inside the volume band's range, so nothing but the
@@ -468,7 +468,7 @@ class TestBands:
 
         This upload is rare, new and almost entirely outbound, and scores
         above the critical threshold. It is also 112KB, which is below the
-        floor for a volume claim — so the strongest thing sayable about it is
+        floor for a volume claim - so the strongest thing sayable about it is
         that something went somewhere rare, and LOW is what that is worth. A
         score is not a severity: letting one band's arithmetic promote another
         band's claim would put a rare-destination note beside a measured
@@ -568,7 +568,7 @@ class TestCorrelation:
         """The CTU-13 scenario 3 regression, in miniature.
 
         `transfers_anomalous_volume` is what the analyzer says when it cannot
-        say exfiltration — the direction was not recorded, or the signals did
+        say exfiltration - the direction was not recorded, or the signals did
         not reach the threshold. Partial evidence by construction, and partial
         evidence may be reported without being counted as a second opinion.
 

@@ -11,8 +11,8 @@ telemetry costs the core six packages exactly nothing. EVTX is a later branch
 and belongs behind an extra, alongside `[llm]` and `[tui]`.
 
 Only **event ID 1**, process creation, is read. Sysmon writes twenty-odd event
-types and the two predicates this feeds — `executes_rare_process` and
-`exhibits_anomalous_lineage` — are both statements about a process being
+types and the two predicates this feeds - `executes_rare_process` and
+`exhibits_anomalous_lineage` - are both statements about a process being
 created. Reading the rest would cost memory to hold records nothing measures.
 
 ## Three details that decide whether the output is usable
@@ -21,7 +21,7 @@ created. Reading the rest would cost memory to hold records nothing measures.
 *shipper* received the record, and on the corpus in `tests/data` it lags the
 event by a median of 34 seconds and a maximum of 84. The correlator orders
 behaviours with a one-second floor within a single source, so taking the
-shipper's clock would not merely blur the ordering — it would invent one.
+shipper's clock would not merely blur the ordering - it would invent one.
 `UtcTime` is Sysmon's own millisecond stamp for the moment the process
 started. `@timestamp` is used only when `UtcTime` is absent.
 
@@ -67,7 +67,7 @@ _SYSMON_PROVIDERS = frozenset(
 #: Sysmon's process-creation event.
 _PROCESS_CREATE = 1
 
-#: Comment lines. Not part of any collector's output — they exist so a
+#: Comment lines. Not part of any collector's output - they exist so a
 #: committed fixture can carry its own licence and provenance in-band, the way
 #: `tests/data/real.passivedns` does.
 _COMMENT = "#"
@@ -178,7 +178,7 @@ def _row(record: dict[str, object], path: Path, line_number: int) -> dict[str, o
 def read_sysmon(path: str | Path) -> pl.DataFrame:
     """Parse one Sysmon JSON-lines log into the normalised process schema.
 
-    Returns an empty frame — never raises — for an unreadable file, a file of
+    Returns an empty frame - never raises - for an unreadable file, a file of
     other event types, or a file that is not JSON at all. A capture directory
     is allowed to contain anything, and one unparseable file must not take the
     run down with it.
@@ -222,7 +222,7 @@ def _timestamp(frame: pl.DataFrame) -> pl.Expr:
     """
     # Cast before parsing. A column every record left absent infers as Null,
     # not as an empty string column, and the string parser rejects that dtype
-    # outright rather than yielding nulls — so a collector that writes only
+    # outright rather than yielding nulls - so a collector that writes only
     # `UtcTime` would take the whole read down.
     candidates: list[pl.Expr] = []
     if "utc_time" in frame.columns:

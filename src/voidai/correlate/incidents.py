@@ -9,7 +9,7 @@ analyst working a queue.
 
 The instinct is to tighten the detector. That is wrong, and the data says so:
 the high-scoring findings VoidLexicon cannot rank below the C2 are *genuinely*
-beacon-like — perfectly regular, uniform payload, single-host destinations.
+beacon-like - perfectly regular, uniform payload, single-host destinations.
 They are monitoring agents, backup jobs and keep-alives. No refinement of a
 periodicity measure separates them, because on the axis of periodicity they
 are not different.
@@ -19,7 +19,7 @@ are not different.
 It does more than one suspicious thing.
 
 The CTU-13 scenario 6 host beacons every 33 seconds *and* mails 1,573 distinct
-destinations on port 25 — rank 1 of 143,546 (host, port) pairs for fan-out.
+destinations on port 25 - rank 1 of 143,546 (host, port) pairs for fan-out.
 Scenario 3's beacons *and* sweeps 26,702 hosts on port 22. Neither the
 beaconing nor the fan-out signal is decisive alone: plenty of hosts beacon
 benignly, and a busy workstation reaches more web servers than the spam bot
@@ -38,11 +38,11 @@ is this host doing?" is the unit a responder actually works in.
 
 Findings are deliberately *not* joined through shared destinations. Doing so
 collapses the whole estate into a single component the moment two hosts touch
-one popular address — and on a university network they do, immediately.
+one popular address - and on a university network they do, immediately.
 
 There is one edge, and it runs the other way. A *unary* predicate says
 something about a subject alone, and `matches_threat_intel` is unary with the
-indicator as its subject — so grouping by subject alone puts an intel hit in
+indicator as its subject - so grouping by subject alone puts an intel hit in
 its own incident rather than in the one for the host that reached the address.
 A host that beacons *and* touches a known-bad address then reads as two
 incidents, which is precisely the conjunction this module exists to surface.
@@ -60,7 +60,7 @@ rather than listing three things that happened to the same machine.
 
 Those edges are VoidLexicon's own reasoning about findings already in the incident,
 not new observations of the host, and they are kept out of the arithmetic
-entirely — see `CorrelationConfig.non_evidential`.
+entirely - see `CorrelationConfig.non_evidential`.
 """
 
 from __future__ import annotations
@@ -80,7 +80,7 @@ from voidai.lexicon import (
 )
 
 #: Named in the `analyzer` field of every finding this module mints, so a
-#: derived proposition is traceable to the component that derived it — the
+#: derived proposition is traceable to the component that derived it - the
 #: same chain-of-custody rule every analyzer follows.
 CORRELATOR = "correlate.incidents@1"
 
@@ -103,14 +103,14 @@ class CorrelationConfig:
     #: multiplier is a claim that two *separate* things were seen.
     #:
     #: Three reasons put a predicate in this set, and all three are the same
-    #: rule at different levels — see engineering rule 6.
+    #: rule at different levels - see engineering rule 6.
     #:
     #: `shares_infrastructure_with` and `precedes` describe the environment,
     #: or VoidLexicon's own reasoning about two observations. They are bookkeeping,
     #: and a pair of bookkeeping entries is not two opinions.
     #:
     #: `contacts_rare_destination` is a real observation about the host, but
-    #: it rests on a single cheap signal — estate-wide prevalence — and every
+    #: it rests on a single cheap signal - estate-wide prevalence - and every
     #: host that talks to anything unusual earns one.
     #:
     #: `transfers_anomalous_volume` is the claim the egress analyzer makes
@@ -119,7 +119,7 @@ class CorrelationConfig:
     #: threshold. Partial evidence, by construction. Measured on CTU-13
     #: scenario 3: letting it corroborate moved the infected host from queue
     #: rank 2 to rank 5 and took corroborated incidents from 3 to 33, while
-    #: contributing nothing to the true positive — which had no volume
+    #: contributing nothing to the true positive - which had no volume
     #: finding at all. On scenario 6 the bot's incident keeps its volume
     #: finding and still ranks 1, which is the shape wanted: evidence
     #: retained, false promotion removed.
@@ -129,7 +129,7 @@ class CorrelationConfig:
     #: it claims. It is excluded because of what corroboration counts:
     #: independent **behaviours of a host**. An implant beaconing over TLS
     #: earns a beaconing finding and a rare-fingerprint finding from the same
-    #: connection — one behaviour measured twice, and multiplying a host's
+    #: connection - one behaviour measured twice, and multiplying a host's
     #: priority for it would reward the analyzer for looking at the traffic
     #: twice. It is also a single prevalence signal, which is the reason
     #: `contacts_rare_destination` sits here. Confirmatory evidence still
@@ -143,15 +143,15 @@ class CorrelationConfig:
     #:
     #: `matches_threat_intel` is the newest member and the reason is neither
     #: rule 6 nor a doubt about the feed. An intel match is *complete*
-    #: evidence of exactly what it claims — the address is in a file the
-    #: operator supplied — and the confidence already carries the feed's own
+    #: evidence of exactly what it claims - the address is in a file the
+    #: operator supplied - and the confidence already carries the feed's own
     #: declared strength and the indicator's age. It is excluded because of
     #: what the multiplier counts: independent **behaviours of a host**, on
     #: the argument that a machine doing several unrelated suspicious things
     #: is more likely compromised than one doing a single thing. An intel hit
     #: is not a second thing the host did. It is better information about the
-    #: first thing, and confirmatory evidence belongs in the noisy-OR — where
-    #: it still lands — and not in a count of behaviours.
+    #: first thing, and confirmatory evidence belongs in the noisy-OR - where
+    #: it still lands - and not in a count of behaviours.
     #:
     #: The failure mode that settles it: a feed that is stale, over-broad or
     #: simply wrong would otherwise become a queue-flooding weapon, doubling
@@ -178,14 +178,14 @@ class CorrelationConfig:
     #: incident's combined confidence with it is sound. `precedes` is not.
     #: The correlator mints it from findings that are *already inside the
     #: incident*, so admitting it to the noisy-OR would let an incident raise
-    #: its own confidence by describing its own contents — a closed loop, and
+    #: its own confidence by describing its own contents - a closed loop, and
     #: the more one behaviour is measured the tighter it winds. Five
     #: behaviours produce four `precedes` edges, each inheriting the
     #: confidence of a finding already counted.
     #:
     #: The original warning named the corroboration count,
     #: and `precedes` was already kept out of that. The same circularity runs
-    #: through the noisy-OR, which is the half that had no guard — and it is
+    #: through the noisy-OR, which is the half that had no guard - and it is
     #: the same argument `docs/benchmarks.md` §8 makes for keeping observed
     #: volume out of an intel score: VoidLexicon's own observation may not be
     #: reported as though it corroborated the thing it was derived from.
@@ -201,15 +201,15 @@ class CorrelationConfig:
 
         They are not two spellings of "does not count". They are three rungs:
 
-          *corroborating* — an independent behaviour of the subject. Counts
+          *corroborating* - an independent behaviour of the subject. Counts
             toward the multiplier and the noisy-OR. The default.
-          *supporting* — a real observation, but not a second thing the subject
+          *supporting* - a real observation, but not a second thing the subject
             did. `non_corroborating` only: noisy-OR, no multiplier.
-          *derived* — not an observation at all, minted by the correlator from
+          *derived* - not an observation at all, minted by the correlator from
             findings already counted. Both sets: neither term.
 
         Membership of the inner set without the outer would mean a finding that
-        raises the multiplier while contributing no confidence — a predicate
+        raises the multiplier while contributing no confidence - a predicate
         counted as an independent behaviour on the strength of evidence the
         arithmetic refuses to look at. Nothing enforced this until the ladder
         had a second rung to fall off, so it is enforced here rather than left
@@ -235,7 +235,7 @@ class CorrelationConfig:
     #:
     #: Timestamps come from sensors that disagree. Two log sources on one host
     #: can be seconds or hours apart, so how much separation is meaningful
-    #: depends on whether the two observations share a clock — and that is
+    #: depends on whether the two observations share a clock - and that is
     #: checkable: every Evidence names its Artifacts, and every Artifact names
     #: its `source`. Two findings drawn from one source were written by one
     #: sensor and ordered by one clock, and a second is real. Across sources
@@ -250,7 +250,7 @@ class RankedIncident:
     """An incident with the arithmetic behind its position in the queue."""
 
     incident: Incident
-    #: The entity this incident is *about* — the host a responder works.
+    #: The entity this incident is *about* - the host a responder works.
     #:
     #: Carried explicitly rather than read back off the findings. It used to
     #: be `findings[0].subject` with the findings sorted by confidence, which
@@ -274,7 +274,7 @@ def _noisy_or(confidences: list[float]) -> float:
 
     Applied to the strongest finding *per predicate* rather than to every
     finding. Twenty beaconing findings on one host are twenty views of the
-    same behaviour, not twenty independent reasons to believe it — treating
+    same behaviour, not twenty independent reasons to believe it - treating
     them as independent would let a chatty analyzer manufacture certainty.
     """
     survival = 1.0
@@ -342,7 +342,7 @@ def _rank(
 
     strongest: dict[Predicate, float] = {}
     for finding in findings:
-        # Derived predicates never reach the arithmetic at all — not the
+        # Derived predicates never reach the arithmetic at all - not the
         # multiplier and not the noisy-OR. See `non_evidential`.
         if finding.predicate in config.non_evidential:
             continue
@@ -391,7 +391,7 @@ def _finding_order(
     **Measured before derived.** A `precedes` finding inherits the confidence
     of the observation it orders, so on confidence alone it ties with the
     strongest thing in the incident and floats to the top of a display that
-    shows four findings out of eleven — putting VoidLexicon's bookkeeping above the
+    shows four findings out of eleven - putting VoidLexicon's bookkeeping above the
     evidence. The language layer protects facts first when it runs out of
     budget, and an ordering is not a fact about the host.
 
@@ -402,8 +402,8 @@ def _finding_order(
     follow the incident in order, so the stored order *is* the sequence.
     Measured findings keep a sort time of zero and are unaffected.
 
-    **A trailing finding id.** Ties on confidence are not rare — a generated
-    domain family mints hundreds of names at an identical 1.0 — and with no
+    **A trailing finding id.** Ties on confidence are not rare - a generated
+    domain family mints hundreds of names at an identical 1.0 - and with no
     total order the arrangement decides a content-addressed incident id.
     Reproducibility is a promise this project makes on its front page
     (engineering rule 12).
@@ -434,7 +434,7 @@ def _title(subject: Entity, findings: list[Finding], config: CorrelationConfig) 
         measured,
         key=lambda f: (f.severity.rank if f.severity else 0, f.confidence, f.id),
     )
-    return f"{top.predicate.value.replace('_', ' ').title()} — {subject.value}"
+    return f"{top.predicate.value.replace('_', ' ').title()} - {subject.value}"
 
 
 def _attach_unary(
@@ -447,7 +447,7 @@ def _attach_unary(
     is the one in service, and its subject is the *indicator*: the address or
     name that appeared in the operator's feed. Grouping by subject therefore
     files it under the address, and a host that beacons to a known-bad address
-    reads as two incidents — the conjunction the corroboration multiplier
+    reads as two incidents - the conjunction the corroboration multiplier
     exists to surface, and the single most actionable fact this system can
     produce, invisible.
 
@@ -455,7 +455,7 @@ def _attach_unary(
 
     **Attach; do not re-subject.** `matches_threat_intel(ip:45.83.220.17)` is
     a true and well-formed proposition about the address. Rewriting it to take
-    the host as subject would make it false — a host does not appear in a
+    the host as subject would make it false - a host does not appear in a
     feed. So the finding moves and the sentence does not.
 
     **Attach to every incident naming the indicator.** Several hosts may have
@@ -465,13 +465,13 @@ def _attach_unary(
     **A finding that attached anywhere does not also stand alone.** One that
     attached nowhere keeps its own incident: an indicator seen in traffic with
     no other finding against it is still worth reporting, just not worth
-    promoting. And a group is dropped only when *nothing* anchors it — if the
+    promoting. And a group is dropped only when *nothing* anchors it - if the
     indicator is also an actor in this estate, with findings of its own, that
     incident survives and keeps the intel finding too, because it is a fact
     about that machine.
 
     **It does not corroborate.** `MATCHES_THREAT_INTEL` is in
-    `non_corroborating`, and the reason is not partial evidence — see the
+    `non_corroborating`, and the reason is not partial evidence - see the
     comment there.
     """
     # Which incidents name each entity as the *object* of something. Only
@@ -511,8 +511,8 @@ def _order_behaviours(findings: list[Finding], config: CorrelationConfig) -> lis
     """Emit `precedes` between adjacent behaviours, so a set becomes a sequence.
 
     One node per *behaviour*, not per finding. Twenty beaconing findings on
-    one host are twenty views of one behaviour — the same reason the noisy-OR
-    takes the strongest finding per predicate — and chaining them would emit
+    one host are twenty views of one behaviour - the same reason the noisy-OR
+    takes the strongest finding per predicate - and chaining them would emit
     nineteen edges saying a host beaconed before it beaconed. Each predicate
     is represented by its earliest finding, and adjacent representatives are
     linked.
@@ -523,7 +523,7 @@ def _order_behaviours(findings: list[Finding], config: CorrelationConfig) -> lis
 
     A finding with no `first_seen` is dropped from the chain rather than
     placed at an assumed time. Ordering is the whole of what this predicate
-    asserts, so with no timestamp the verb is unsayable — rule 6, and the same
+    asserts, so with no timestamp the verb is unsayable - rule 6, and the same
     shape as `exfiltrates_to` on direction-blind NetFlow.
     """
     representatives: dict[Predicate, Finding] = {}
@@ -577,8 +577,8 @@ def _precedes(
     """Assert that one behaviour was observed before another, or say nothing.
 
     Two reasons to decline. The separation may be inside the disagreement
-    between the sensors that recorded it — see the thresholds on
-    `CorrelationConfig` — in which case the order was not measured and is not
+    between the sensors that recorded it - see the thresholds on
+    `CorrelationConfig` - in which case the order was not measured and is not
     claimed. Or both behaviours may pivot on the same entity, which makes the
     proposition an entity preceding itself; there is a real ordering there,
     but the Lexicon has no way to say it that a reader would not misread.
@@ -586,14 +586,14 @@ def _precedes(
     Confidence is the *weaker* of the two findings ordered. An ordering claim
     cannot be better founded than the observations it orders: if the later
     behaviour is a 0.4 guess, "this came before that" is a 0.4 claim about a
-    guess. It is not 1.0 — nobody measured a certainty — and it is not a
+    guess. It is not 1.0 - nobody measured a certainty - and it is not a
     geometric mean of invented components, which is the mistake the intel
     cluster names. The number never reaches a priority in any case; `precedes`
     is `non_evidential`.
     """
     # The entity that distinguishes a finding: its object, or its subject when
     # it has none. The same rule `hunt.queries.pivot_entities` uses, and for
-    # the same reason — a unary finding carries its indicator on the subject.
+    # the same reason - a unary finding carries its indicator on the subject.
     first = earlier.object if earlier.object is not None else earlier.subject
     second = later.object if later.object is not None else later.subject
     if first.id == second.id:

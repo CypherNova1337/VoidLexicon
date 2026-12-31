@@ -4,8 +4,8 @@ The README states that VoidLexicon runs correctly with the network interface dow
 and that the test suite asserts it. This is that assertion.
 
 Sockets are severed at the module level for the duration of each test, so any
-attempt to open a connection — by VoidLexicon, or by anything it imports and calls
-— raises instead of silently succeeding on a developer machine that happens to
+attempt to open a connection - by VoidLexicon, or by anything it imports and calls
+- raises instead of silently succeeding on a developer machine that happens to
 have connectivity.
 """
 
@@ -60,13 +60,13 @@ class TestPipelineRunsOffline:
     def test_detection_is_offline(self) -> None:
         corpus = CorpusGenerator(seed=1337).generate(hours=24.0)
         findings = BeaconingAnalyzer().analyze(AnalysisContext(connections=corpus.connections))
-        assert findings, "detection produced nothing — the test would be vacuous"
+        assert findings, "detection produced nothing - the test would be vacuous"
 
     def test_tls_and_dga_detection_is_offline(self) -> None:
         """The cluster most likely to tempt a lookup.
 
         Both halves of this analyzer describe things a network tool would
-        normally resolve — a domain's registration status, a fingerprint's
+        normally resolve - a domain's registration status, a fingerprint's
         reputation. Neither is looked up. The public-suffix reduction is a
         table in the source, and every measurement comes from the capture.
         """
@@ -75,7 +75,7 @@ class TestPipelineRunsOffline:
         findings = TlsDgaAnalyzer().analyze(
             AnalysisContext(dns=dga.queries, ssl=tls.sessions)
         )
-        assert findings, "detection produced nothing — the test would be vacuous"
+        assert findings, "detection produced nothing - the test would be vacuous"
 
     def test_threat_intel_is_offline(self, tmp_path: Path) -> None:
         """The cluster most likely to tempt someone into fetching a feed.
@@ -102,7 +102,7 @@ class TestPipelineRunsOffline:
         findings = ThreatIntelAnalyzer().analyze(
             AnalysisContext(connections=corpus.connections, indicators=indicators)
         )
-        assert findings, "detection produced nothing — the test would be vacuous"
+        assert findings, "detection produced nothing - the test would be vacuous"
 
     def test_full_benchmark_is_offline(self) -> None:
         """The end-to-end path: generate, write, parse, detect, score, meter."""

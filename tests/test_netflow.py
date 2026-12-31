@@ -113,9 +113,9 @@ class TestPaddedColumns:
     """A run of tabs is one separator.
 
     Read positionally, a padded row shifts every column after the pad. The
-    first parser did that to 29% of scenario 6 and 41% of scenario 3 — a
+    first parser did that to 29% of scenario 6 and 41% of scenario 3 - a
     number landed in every one's label column, and in about half the arrow
-    landed in the destination column too — and reported success. Newer
+    landed in the destination column too - and reported success. Newer
     Polars refuses the file instead.
     """
 

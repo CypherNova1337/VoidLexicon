@@ -1,8 +1,8 @@
 """Model backends, and the grammar that constrains what they may emit.
 
 VoidLexicon targets open-weight models in the 1.7B-4B range, quantised to four
-bits, running on CPU through llama.cpp. That tier is chosen on principle —
-small enough to run on hardware an individual owns, not a data centre — and
+bits, running on CPU through llama.cpp. That tier is chosen on principle - 
+small enough to run on hardware an individual owns, not a data centre - and
 the architecture is what makes it sufficient: the model is handed a few
 hundred tokens of already-grounded findings and asked only to rank, connect
 and explain them.
@@ -45,7 +45,7 @@ NARRATIVE_CHAR_LIMIT = 420
 #: joined.
 #: Every string is length-bounded and every list is count-bounded. Without
 #: that a small model writes one enormous narrative paragraph, exhausts the
-#: token budget, and is cut off mid-claim — leaving JSON that cannot be
+#: token budget, and is cut off mid-claim - leaving JSON that cannot be
 #: parsed at all. Measured on Qwen2.5-1.5B: a 900-character narrative
 #: followed by truncation, on the first attempt.
 #:
@@ -221,7 +221,7 @@ class ScriptedBackend:
 
     Lets the brief, the verifier and the wiring be tested deterministically
     without a 2GB model file, including the responses a real small model
-    actually produces — fabricated citations among them.
+    actually produces - fabricated citations among them.
     """
 
     name = "scripted"

@@ -19,7 +19,7 @@ asserted with numbers.
 Lexicon is content-addressed, so an `age_days` derived from `datetime.now()`
 would give the same input a different evidence ID every day and last week's
 citations would resolve to nothing. `test_identity_is_reproducible` is the
-guard, and it is not decorative — the wall-clock version of this analyzer
+guard, and it is not decorative - the wall-clock version of this analyzer
 passes every other test in this file.
 """
 
@@ -222,7 +222,7 @@ class TestClassification:
         """The failure this ordering prevents.
 
         `ip_address` rejects the `/24` form, so a network reaching the domain
-        fallback becomes an indicator that can never match anything — a silent
+        fallback becomes an indicator that can never match anything - a silent
         hole in an operator's coverage rather than an error.
         """
         assert classify("185.220.101.0/24") is IndicatorKind.CIDR
@@ -337,7 +337,7 @@ class TestScoring:
         The floor is disabled here on purpose. At default settings the decay
         alone puts a two-year-old indicator under `min_confidence`, so a test
         that simply asserts "ancient produces nothing" passes with
-        `max_age_days` deleted — it names one mechanism and guards another.
+        `max_age_days` deleted - it names one mechanism and guards another.
         Removing the floor isolates the cut.
         """
         config = IntelConfig(min_confidence=0.0)
@@ -419,7 +419,7 @@ class TestTheAnalyzer:
 
     def test_the_direction_of_the_match_reaches_the_payload(self) -> None:
         """An indicator hit on a source is a different morning from one on a
-        destination — a host of ours in someone's feed, rather than a host of
+        destination - a host of ours in someone's feed, rather than a host of
         ours having contacted one. The finding cannot say which otherwise,
         because the predicate is unary and the subject is the same either way.
         """
@@ -503,7 +503,7 @@ class TestTheAnalyzer:
         """Not one per subdomain.
 
         A single wildcarded entry in a feed would otherwise fill the queue by
-        itself — the alert flood this project exists to prevent, arriving from
+        itself - the alert flood this project exists to prevent, arriving from
         inside it.
         """
         ctx = AnalysisContext(
@@ -595,7 +595,7 @@ class TestIdentity:
         """The same input produces the same IDs, which is what citations rest on.
 
         This one guards reproducibility *within* a run. It does not catch a
-        wall-clock age — two runs a second apart agree about today — and
+        wall-clock age - two runs a second apart agree about today - and
         pretending otherwise would make it the kind of test the engineering rule
         8 exists to prevent. `test_age_is_relative_to_the_capture_not_the_clock`
         below is the assertion that catches that, by requiring two captures
@@ -641,7 +641,7 @@ class TestSharedInfrastructure:
     def test_two_values_caught_by_one_indicator_are_not_linked(self) -> None:
         """It would report the operator's own file back as a discovery.
 
-        Five addresses inside one `/24` entry do share infrastructure — that
+        Five addresses inside one `/24` entry do share infrastructure - that
         is what the operator wrote down. Restating it is noise with a
         citation attached.
         """

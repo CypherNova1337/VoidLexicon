@@ -3,7 +3,7 @@
 Two properties matter here, and they are different in kind.
 
 The first is *correctness*: a generated query must actually match the thing
-the finding was about. This is easy to get wrong invisibly — an equality test
+the finding was about. This is easy to get wrong invisibly - an equality test
 against a tunnelling zone parses fine, runs fine, and returns nothing forever,
 which reads as a clean estate. So the Zeek pipelines are not merely inspected;
 they are executed against a log file with known contents and their output is
@@ -13,7 +13,7 @@ The second is *safety*. Indicator values are copied out of logs, and logs hold
 whatever an attacker wrote into them. A generated query is a string an analyst
 pastes into a console that holds production credentials. The escaping tests
 below use values crafted to break out of each dialect's quoting, and assert
-that the executed pipeline still returns the right rows — proving the value
+that the executed pipeline still returns the right rows - proving the value
 was treated as data rather than as syntax.
 """
 
@@ -168,7 +168,7 @@ class TestProcessPivot:
 
     def test_no_zeek_pipeline_is_generated(self) -> None:
         """Zeek writes no process log, and a zeek-cut over a file that does
-        not exist returns nothing forever — the reason `matches_threat_intel`
+        not exist returns nothing forever - the reason `matches_threat_intel`
         declines to pivot on a hash rather than emitting a query for one."""
         dialects = {q.dialect for q in queries_for(rare_process())}
         assert Dialect.ZEEK not in dialects
@@ -193,7 +193,7 @@ class TestProcessPivot:
 class TestTlsFingerprintPivot:
     """A JA3 is an indicator, but not one of the kinds already templated.
 
-    It is not a destination and not a name — it identifies the *client*, so
+    It is not a destination and not a name - it identifies the *client*, so
     the hunt asks which other hosts run that client. Getting the field wrong
     here is the failure mode this whole module exists to avoid: a query that
     returns nothing forever while looking like a clean estate.
@@ -265,7 +265,7 @@ class TestPivotSelection:
     def test_an_intel_match_pivots_on_its_subject(self) -> None:
         """The one unary predicate that carries a real indicator.
 
-        `matches_threat_intel` has no object — the address *is* the claim — so
+        `matches_threat_intel` has no object - the address *is* the claim - so
         the pivot has to come from the subject. This test previously asserted
         that objectless findings yield nothing, which was true only while no
         analyzer emitted the predicate; the invariant it was actually guarding
@@ -288,8 +288,8 @@ class TestPivotSelection:
 
         Elsewhere the known subject is excluded because re-finding the traffic
         that produced the finding tells an analyst nothing. Here the subject
-        *is* the indicator, and every host that touched it — the one already
-        seen included — is what the query is for.
+        *is* the indicator, and every host that touched it - the one already
+        seen included - is what the query is for.
         """
         intel = finding(
             Predicate.MATCHES_THREAT_INTEL,
@@ -368,7 +368,7 @@ class TestResolvedSubject:
     """A network hunt excludes by source *address*, whatever the subject is called.
 
     Once the inventory renames `10.0.1.14` to `FINANCE-WS04`, writing the
-    subject into `src_ip` produced `src_ip: "FINANCE-WS04"` — a hostname
+    subject into `src_ip` produced `src_ip: "FINANCE-WS04"` - a hostname
     compared against a column of addresses, which matches nothing, so the
     filter that claims to exclude the known host excludes nobody.
     """
@@ -383,7 +383,7 @@ class TestResolvedSubject:
             assert "FINANCE-WS04" not in text
 
     def test_a_hostname_with_no_mapping_excludes_nobody(self) -> None:
-        """No address the finding can vouch for, so no filter at all — the
+        """No address the finding can vouch for, so no filter at all - the
         query returns the known host too, which an analyst can see, rather
         than carrying a filter that pretends to remove it."""
         queries = {q.dialect: q.query for q in queries_for(_resolved_beacon(with_mapping=False))}
@@ -513,8 +513,8 @@ def _write_conn_log(directory: Path, rows: list[tuple[str, str]], name: str) -> 
 def _run_pipeline(query: str, directory: Path) -> list[str]:
     """Execute a generated Zeek hunt, with `cat` standing in for `zeek-cut`.
 
-    zeek-cut is not installed in CI, and its job here — project two columns
-    from a log — is exactly what the fixture files already contain. Swapping
+    zeek-cut is not installed in CI, and its job here - project two columns
+    from a log - is exactly what the fixture files already contain. Swapping
     it for `cat` leaves the part under test, the awk filter, untouched.
     """
     body = query.split("\n", 1)[1]  # drop the comment line
@@ -764,7 +764,7 @@ class TestCommand:
         """End to end, with the capture's own asset inventory applied.
 
         The pipeline test above builds its context without an inventory, so
-        it never saw a subject the inventory had renamed — which is how a
+        it never saw a subject the inventory had renamed - which is how a
         hostname reached `src_ip` in every network rule unnoticed. This runs
         the command an operator runs, on a capture that carries an `.inv`.
         """

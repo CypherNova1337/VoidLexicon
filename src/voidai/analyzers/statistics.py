@@ -23,7 +23,7 @@ _EPS = 1e-12
 def median_absolute_deviation(values: np.ndarray) -> float:
     """MAD: the median of absolute deviations from the median.
 
-    A breakdown point of 50% — half the samples can be arbitrarily corrupted
+    A breakdown point of 50% - half the samples can be arbitrarily corrupted
     before the estimate is. Standard deviation breaks at a single outlier.
     """
     if values.size == 0:
@@ -54,7 +54,7 @@ def schedule_floor_dispersion(values: np.ndarray) -> float:
     """Spread of the *lower* half of an interval distribution, scale-free.
 
     A scheduled process has a hard floor and a soft ceiling. An implant told to
-    sleep thirty seconds cannot call home in twenty — but it can easily take
+    sleep thirty seconds cannot call home in twenty - but it can easily take
     sixty, because a check-in was missed, the host slept, or the network
     stalled. So the informative part of the distribution is its bottom edge:
     tight for anything driven by a timer, ragged for anything driven by a
@@ -67,7 +67,7 @@ def schedule_floor_dispersion(values: np.ndarray) -> float:
     wrong in a way only real captures revealed. Synthetic beacons generated
     with `uniform(±jitter)` are symmetric by construction, so the measure
     scored perfectly against them and looked strong. Real command-and-control
-    is heavily *right*-skewed — the CTU-13 Menti channel scores +0.95, its long
+    is heavily *right*-skewed - the CTU-13 Menti channel scores +0.95, its long
     tail being missed check-ins at two, three, and five times the base period.
     The old measure therefore penalised precisely the evidence it should have
     rewarded. Judging the floor instead is both more discriminating and easier
@@ -100,7 +100,7 @@ def autocorrelation_at_period(
     dissolves. Widening the bins to roughly the jitter envelope reassembles
     it. `jitter_scale` should be the MAD of the inter-arrival intervals.
 
-    Returns `None` — not zero — when the jitter is too large for the period to
+    Returns `None` - not zero - when the jitter is too large for the period to
     be resolvable at all. That distinction matters downstream: an unmeasurable
     signal must be dropped from the score, whereas a zero would be read as
     positive evidence of *aperiodicity* and would wrongly sink the pair.
@@ -112,8 +112,8 @@ def autocorrelation_at_period(
     if span <= 0:
         return None
 
-    # Bins are never narrower than a quarter period — beyond that, resolution
-    # buys nothing and only thins the correlation — and never coarser than
+    # Bins are never narrower than a quarter period - beyond that, resolution
+    # buys nothing and only thins the correlation - and never coarser than
     # half, which is the Nyquist limit for expressing the period at all.
     resolution = min(max(2.5 * jitter_scale, period / 4.0), period / 2.0)
     if 2.5 * jitter_scale > period / 2.0:
@@ -171,7 +171,7 @@ def bimodal_gap_threshold(
 
     Such a series is strongly bimodal in log space: a tight cluster of
     near-zero intra-burst gaps, a wide valley, then the true period. The split
-    is found with Otsu's method — the threshold maximising between-class
+    is found with Otsu's method - the threshold maximising between-class
     variance.
 
     Otsu rather than the largest gap between consecutive sorted intervals: a
@@ -183,9 +183,9 @@ def bimodal_gap_threshold(
     Because Otsu always returns *some* threshold, two guards decide whether
     there is really anything to split:
 
-      `min_separation_decades` — the class means must differ by this much,
+      `min_separation_decades` - the class means must differ by this much,
         so a merely broad unimodal distribution is not carved in half.
-      `min_mass` — each class must hold this share of the samples, so one
+      `min_mass` - each class must hold this share of the samples, so one
         outlying gap cannot be promoted to a mode of its own.
 
     Returns `None` when neither holds, which is the common case for
@@ -246,8 +246,8 @@ def coalesce_bursts(
     """Collapse runs of closely-spaced events into one event each.
 
     Returns the timestamp that *started* each burst, paired with the summed
-    values across it. The start is the meaningful instant — it is when the
-    implant decided to call home — and summing bytes keeps the payload figure
+    values across it. The start is the meaningful instant - it is when the
+    implant decided to call home - and summing bytes keeps the payload figure
     describing one whole check-in rather than one fragment of it.
 
     A burst holding no finite value at all sums to NaN rather than to zero.
@@ -279,10 +279,10 @@ def robust_deviation(value: float, baseline: np.ndarray) -> float | None:
     The modified z-score, `(value - median) / (1.4826 * MAD)`. The constant
     rescales MAD onto the standard deviation of a normal distribution, so the
     result reads on the familiar sigma scale while keeping MAD's 50% breakdown
-    point — which matters here, because the baseline this is measured against
+    point - which matters here, because the baseline this is measured against
     is a host's own byte volumes and those are heavy-tailed by nature.
 
-    Returns `None` — not zero — when the baseline cannot support an estimate:
+    Returns `None` - not zero - when the baseline cannot support an estimate:
     fewer than three samples, or a MAD of zero because the samples are
     identical. The distinction is the same one `autocorrelation_at_period`
     draws. An unmeasurable deviation has to be dropped from a score and its
@@ -301,7 +301,7 @@ def robust_deviation(value: float, baseline: np.ndarray) -> float | None:
 def destination_rarity(contacting_hosts: int) -> float:
     """Prior on a destination being adversary infrastructure, from prevalence.
 
-    Estate-wide frequency analysis — "stacking", in hunt parlance. A C2
+    Estate-wide frequency analysis - "stacking", in hunt parlance. A C2
     endpoint is typically reached by one or a handful of compromised hosts. A
     software update endpoint is reached by everything you own. One host scores
     1.0, four score 0.5, twelve score 0.29.
@@ -343,7 +343,7 @@ def weighted_geometric_mean(scores: dict[str, float], weights: dict[str, float],
     """Combine sub-scores multiplicatively rather than additively.
 
     An arithmetic mean lets one strong signal carry a detection over the
-    threshold on its own — which is precisely how a periodic software updater
+    threshold on its own - which is precisely how a periodic software updater
     gets reported as command-and-control. A geometric mean requires every
     dimension to hold up: a near-zero component drags the result down no
     matter how good the others look.

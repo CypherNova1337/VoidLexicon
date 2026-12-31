@@ -8,7 +8,7 @@ Six independent measurements are taken over each source→destination pair and
 combined with a weighted geometric mean:
 
     interval regularity   how tightly inter-arrival times cluster (MAD/median)
-    schedule floor        tightness of the lower quartile — timers have a
+    schedule floor        tightness of the lower quartile - timers have a
                           hard floor and a soft ceiling; people have neither
     payload uniformity    check-ins carry near-constant bytes; browsing does not
     periodicity           binned autocorrelation, which survives missed check-ins
@@ -16,7 +16,7 @@ combined with a weighted geometric mean:
     destination rarity    how much of the estate talks to this destination
 
 The geometric mean is the load-bearing choice. Any one of these signals in
-isolation produces a flood of false positives — NTP is regular, a health check
+isolation produces a flood of false positives - NTP is regular, a health check
 is uniform, a cron job is periodic. Requiring all six simultaneously is what
 separates an implant from infrastructure, and it is why this analyzer can run
 with no allowlist tuning and still stay quiet.
@@ -97,7 +97,7 @@ class BeaconingConfig:
     critical_threshold: float = 0.90
 
     #: Protocols whose periodicity is structural rather than suspicious.
-    #: Deliberately tiny — a large default allowlist is where detection
+    #: Deliberately tiny - a large default allowlist is where detection
     #: coverage quietly goes to die.
     ignore_ports: frozenset[int] = frozenset({123})  # NTP
     ignore_services: frozenset[str] = frozenset({"ntp", "dhcp"})
@@ -168,7 +168,7 @@ def score_pair(
         return None
 
     # Collapse burst structure before measuring anything. One check-in often
-    # arrives as several telemetry records — see `bimodal_gap_threshold` — and
+    # arrives as several telemetry records - see `bimodal_gap_threshold` - and
     # every statistic below would otherwise describe record framing rather
     # than the beacon. A no-op on well-formed connection logs.
     raw_count = int(timestamps.size)
@@ -259,7 +259,7 @@ class BeaconingAnalyzer(BaseAnalyzer):
     def analyze(self, ctx: AnalysisContext) -> list[Finding]:
         """Two streaming passes over the capture, neither materialising it.
 
-        The naive shape — collect everything, then group — costs memory
+        The naive shape - collect everything, then group - costs memory
         proportional to the capture, because the per-pair arrays of timestamps
         and byte counts hold every record in the file. On the 66-hour CTU-13
         scenario that peaked at 7.2GB, more than the Pi 5 this project targets
@@ -267,7 +267,7 @@ class BeaconingAnalyzer(BaseAnalyzer):
 
         Splitting it fixes that:
 
-          Pass 1  group to one row per pair carrying only scalars — a count
+          Pass 1  group to one row per pair carrying only scalars - a count
                   and a first/last timestamp. Cheap enough to stream, and
                   enough to decide which pairs could possibly qualify.
           Pass 2  re-scan, keeping only those surviving pairs, and gather the
@@ -366,7 +366,7 @@ class BeaconingAnalyzer(BaseAnalyzer):
 
         A semi-join restricts the scan to surviving pairs before aggregation,
         so the list columns never hold the whole capture. `nulls_equal` keeps
-        pairs whose destination port is null — ICMP, mostly — which a default
+        pairs whose destination port is null - ICMP, mostly - which a default
         join would silently drop.
 
         Each column is sorted by `ts` inside the aggregation rather than the
@@ -378,7 +378,7 @@ class BeaconingAnalyzer(BaseAnalyzer):
         filtered = scan
         # Sensors differ in which columns they populate; NetFlow has no
         # application-layer guess at all. Resolving the schema first costs
-        # nothing — it reads no data — and keeps a missing column a degraded
+        # nothing - it reads no data - and keeps a missing column a degraded
         # signal rather than a crash.
         available = set(scan.collect_schema().names())
         if self.config.ignore_services and "service" in available:

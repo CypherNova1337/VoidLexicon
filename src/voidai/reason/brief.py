@@ -17,7 +17,7 @@ explain them. A proposition it was not shown has no ID, and a claim citing no
 valid ID is struck by `voidai.reason.verifier` before an analyst sees it.
 
 **It cannot leak.** Raw log content never enters the prompt, so nothing in the
-capture can reach the model's context — which matters for a tool that may be
+capture can reach the model's context - which matters for a tool that may be
 pointed at traffic its operator is not cleared to read in full.
 
 The budget is enforced by construction rather than by truncating a finished
@@ -92,7 +92,7 @@ def _describe_finding(finding: Finding, include_evidence: bool) -> str:
 
     ATT&CK technique IDs are deliberately *excluded*. Shown T1071, T1573 and
     T1008, Qwen2.5-1.5B rendered them as "reconnaissance, credential
-    harvesting, and monitoring" — they are Application Layer Protocol,
+    harvesting, and monitoring" - they are Application Layer Protocol,
     Encrypted Channel and Fallback Channels. A bare code the model
     half-remembers is an invitation to confabulate, and the verifier cannot
     catch it because a wrong gloss is neither a fabricated entity nor a bad

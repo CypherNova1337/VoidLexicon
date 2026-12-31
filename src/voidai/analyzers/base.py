@@ -2,7 +2,7 @@
 
 An analyzer converts normalised telemetry into grounded Findings. It may use
 statistics, signatures, graph algorithms, or arithmetic. It may not use a
-language model — that is a hard architectural boundary, not a preference.
+language model - that is a hard architectural boundary, not a preference.
 
 The reason is testability. Every analyzer in this package is deterministic:
 the same input produces the same Findings with the same IDs, forever. That
@@ -47,7 +47,7 @@ class AnalysisContext:
     that projection, filtering and aggregation push down into the scan instead
     of running after the whole capture has been materialised. On the 66-hour
     CTU-13 scenario that distinction is 7.2GB against a few hundred megabytes
-    — the difference between running on the target hardware and not.
+    - the difference between running on the target hardware and not.
     """
 
     connections: Frame = field(default_factory=lambda: empty(CONNECTION_SCHEMA))
@@ -57,18 +57,18 @@ class AnalysisContext:
     #: TLS session records. Empty unless an `ssl.log` was found, and empty is
     #: an ordinary outcome: most captures in this project's test corpus carry
     #: none. Present-but-fingerprintless is a *third* state and not the same
-    #: as either — see `analyzers/tlsdga.py`.
+    #: as either - see `analyzers/tlsdga.py`.
     ssl: Frame = field(default_factory=lambda: empty(SSL_SCHEMA))
 
-    #: Windows process-creation records — Sysmon event ID 1, shipped as JSON
+    #: Windows process-creation records - Sysmon event ID 1, shipped as JSON
     #: lines. Empty unless host telemetry was found, and empty is the common
     #: case: this project's network corpora carry none at all, so the two host
     #: predicates are silent on every capture in `docs/benchmarks.md` before
     #: section 11.
     #:
     #: Present-but-too-small is a *third* state and the important one. Both
-    #: host predicates are estate-relative — "rare across the estate", "unlike
-    #: what this parent normally spawns" — so a capture from one machine
+    #: host predicates are estate-relative - "rare across the estate", "unlike
+    #: what this parent normally spawns" - so a capture from one machine
     #: carries the telemetry and still cannot support either claim. The
     #: analyzer measures that and declines, rather than emitting a rarity
     #: score of 1.0 for every process ever run; see `analyzers/host.py`.
@@ -78,14 +78,14 @@ class AnalysisContext:
     #: found, and empty is the normal case: intel is optional, and a run
     #: without it runs one analyzer fewer rather than failing. Loaded here
     #: with the rest of the ingest so that what an analyzer saw is
-    #: reproducible from the context alone — and loaded from *files*, never
+    #: reproducible from the context alone - and loaded from *files*, never
     #: fetched. See `voidai.ingest.ioc`.
     indicators: IndicatorSet = field(default_factory=IndicatorSet)
 
     #: Asset mappings the operator placed on disk. Empty unless an inventory
     #: file was found, and empty is the normal case: an inventory is optional,
     #: and a run without one names its subjects by address. Loaded from
-    #: *files*, never derived — not from DHCP, not from reverse DNS, not from
+    #: *files*, never derived - not from DHCP, not from reverse DNS, not from
     #: the traffic. See `voidai.ingest.inventory`.
     inventory: Inventory = field(default_factory=Inventory)
 
@@ -100,7 +100,7 @@ class AnalysisContext:
     #: Asset inventory as `actor()` consumes it: ip -> hostname. Populated
     #: from `inventory` at construction, and settable directly by a caller
     #: that has a map from somewhere else. A directly supplied entry wins, and
-    #: carries no `resolution_evidence` — there is no file to cite.
+    #: carries no `resolution_evidence` - there is no file to cite.
     ip_to_host: dict[str, str] = field(default_factory=dict)
 
     #: Records scanned, when the caller already knows. Avoids a counting pass
@@ -214,7 +214,7 @@ class AnalysisContext:
         A finding that names `host:FINANCE-WS04` asserts something no sensor
         said. A wrong mapping attaches a beacon to an
         innocent machine with full confidence and a clean chain of custody, so
-        the chain has to carry the mapping itself — which file stated it, on
+        the chain has to carry the mapping itself - which file stated it, on
         which line, and how old the statement was when the traffic happened.
         """
         mapping = self.inventory.resolve(ip, self.capture)
